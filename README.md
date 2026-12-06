@@ -2,7 +2,7 @@
 
 # ✂️ HAULONGHAIR — Phân tích khuôn mặt & thử kiểu tóc
 
-**Ứng dụng web Django phân loại 5 dạng khuôn mặt, gợi ý kiểu tóc theo danh mục và mô phỏng tóc PNG trên camera; tích hợp quản lý tài khoản, ảnh cá nhân và công cụ chuẩn bị mẫu tóc cho quản trị viên.**
+**Ứng dụng web Django phân loại 5 dạng khuôn mặt, gợi ý kiểu tóc theo danh mục và mô phỏng tóc PNG trên camera; có Photobooth, QR chia sẻ ảnh, giao diện điện thoại xoay ngang, góp ý và công cụ nhập mẫu tóc cho quản trị viên.**
 
 ![Python](https://img.shields.io/badge/Python-3.13.7-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.2.18-092E20?logo=django&logoColor=white)
@@ -15,9 +15,9 @@
 
 </div>
 
-> **Phạm vi xác minh:** Tài liệu dựa trên mã nguồn HAULONGHAIR, bộ JSON cấu hình AI, JS/CSS đi kèm và thông tin môi trường Windows do chủ dự án cung cấp ngày 13/11/2026. Trạng thái “đã triển khai” thể hiện logic có trong mã nguồn, không đồng nghĩa đã chạy kiểm thử đầu cuối. Trọng số nhị phân, dữ liệu mẫu và môi trường chạy đầy đủ không nằm trong bộ mã nguồn dùng để biên soạn.
->
-> **Xóa tóc thật:** Chưa hoàn thiện — không khả dụng trong phiên bản hiện tại. Tính năng này khác với **Tách tóc**, vốn còn có pipeline xử lý và hàng đợi quản trị.
+**Website** [haulonghair.id.vn](https://haulonghair.id.vn)
+
+> Tài liệu mô tả bản HAULONGHAIR đã triển khai và đối chiếu với commit [`557bfad8`](https://github.com/VietHau1010/hair_ai/commit/557bfad82a0605c928b15f831bdc36c1251b1bda). Các số liệu huấn luyện trong mục 8 lấy từ metadata của bộ model. Các thao tác đã kiểm tra trên tên miền được ghi ở mục 13.
 
 ## Mục lục
 
@@ -65,7 +65,7 @@ Các mục tiêu chính:
 
 ### Phạm vi phiên bản hiện tại
 
-Đây là hệ thống web với AI suy luận tại máy chạy Django. File [`thu_toc/ket_noi_colab.py`](thu_toc/ket_noi_colab.py) giữ tên cũ để tương thích nhưng không gọi Colab/ngrok trong luồng nhận diện hiện tại. Việc thử tóc là ghép ảnh 2D, không phải sinh tóc 3D hay dựng lại vùng da đầu bằng mô hình tạo sinh.
+Đây là hệ thống web với AI suy luận tại máy chạy Django, đang được phục vụ qua HTTPS. File [`thu_toc/ket_noi_colab.py`](thu_toc/ket_noi_colab.py) giữ tên cũ để tương thích nhưng không gọi Colab/ngrok trong luồng nhận diện hiện tại. Việc thử tóc là ghép ảnh 2D, không phải sinh tóc 3D hay dựng lại vùng da đầu bằng mô hình tạo sinh.
 
 Các ứng dụng Django thực tế là `tai_khoan`, `kieu_toc`, `thu_toc`. Các tên `ai_khuon_mat` và `tach_toc` dưới `tai_nguyen/` là nhóm tài nguyên; không phải ứng dụng Django độc lập trong `INSTALLED_APPS`.
 
@@ -81,7 +81,7 @@ Các ứng dụng Django thực tế là `tai_khoan`, `kieu_toc`, `thu_toc`. Cá
 | Danh mục | Kiểu tóc theo dạng mặt | Lọc 5 dạng mặt, xem ảnh và mô tả | Mọi người | Đã triển khai |
 | Danh mục | Kiểu tóc yêu thích | Lưu/bỏ lưu; không tạo trùng cùng tài khoản và kiểu tóc | Người dùng | Đã triển khai |
 | Khám phá | Tóc người nổi tiếng | Tìm theo tên/tên gọi khác và kiểu tóc, phân trang | Mọi người | Đã triển khai |
-| AI | Phân loại dạng mặt | Mô hình Keras; ngưỡng chấp nhận riêng từng lớp, có kết quả không chắc chắn | Người dùng | Đã triển khai |
+| AI | Phân loại dạng mặt | Mô hình Keras; chấp nhận lớp có xác suất cao nhất khi lớn hơn 50%, có kết quả không chắc chắn | Người dùng | Đã triển khai |
 | Gợi ý | Hợp khuôn mặt, phá cách | Truy vấn danh mục theo liên kết dạng mặt và cờ hiển thị | Người dùng | Đã triển khai |
 | Mô phỏng | Camera và bám khuôn mặt | Landmark trên trình duyệt, chọn người và kiểm tra tư thế trước quét | Người dùng | Đã triển khai |
 | Mô phỏng | Ghép và chỉnh tóc PNG | Điểm neo, kích thước, dịch chuyển, góc xoay và độ sáng | Người dùng | Đã triển khai |
@@ -92,7 +92,11 @@ Các ứng dụng Django thực tế là `tai_khoan`, `kieu_toc`, `thu_toc`. Cá
 | Quản trị | Người nổi tiếng | Hồ sơ, nhiều mẫu tóc, PNG thủ công và căn chỉnh mẫu | Staff có quyền | Đã triển khai |
 | Quản trị AI | Tách tóc | Nhận ảnh một người, đưa vào hàng đợi; xuất PNG tóc và thông số ghép | Staff có quyền | Đã triển khai; cần worker riêng |
 | Phân quyền | Tài khoản, nhóm, quyền | Quyền theo model; quản lý tài khoản/nhóm chỉ cho superuser | Superuser | Đã triển khai |
-| Nghiên cứu | Xóa tóc thật | Loại bỏ tóc trên ảnh để hỗ trợ thử mẫu mới | Chưa cung cấp | **Chưa hoàn thiện — không khả dụng trong phiên bản hiện tại** |
+| Mô phỏng | Che tóc thật và vẽ da đầu | Ghép vùng da đầu theo landmark trước khi phủ tóc PNG, chỉ bật lúc đang thử tóc | Người dùng | Đã triển khai |
+| Điện thoại | Xoay ngang | Lớp khóa màn hình dọc, có minh họa xoay máy; đăng nhập và đăng ký dùng được cả hai chiều | Mọi người | Đã triển khai |
+| Photobooth | Mã QR | Mã QR mở URL HTTPS của ảnh chia sẻ, độc lập với kho ảnh cá nhân | Người dùng | Đã kiểm tra trên tên miền |
+| Góp ý | Gửi và đọc phản hồi | Nút góp ý cho tài khoản người dùng; hộp thư có bộ lọc theo chủ đề cho quản trị có quyền | Người dùng và quản trị | Đã triển khai |
+| Quản trị | Tìm và nhập ảnh người nổi tiếng | Tìm Wikimedia Commons và Flickr qua Openverse, xem trước và xác nhận ảnh trước khi tách tóc | Staff có quyền | Đã triển khai |
 
 ### Phân biệt ba thao tác dễ nhầm
 
@@ -100,7 +104,7 @@ Các ứng dụng Django thực tế là `tai_khoan`, `kieu_toc`, `thu_toc`. Cá
 | :--- | :--- |
 | Tách tóc | Trích phần tóc từ ảnh chân dung thành PNG có alpha để tạo mẫu thử |
 | Xóa kiểu tóc trong quản trị | Xóa bản ghi mẫu tóc khỏi danh mục; không chỉnh tóc trên ảnh |
-| Xóa tóc thật | Chỉnh ảnh để loại bỏ tóc đang có trên đầu; hiện không khả dụng |
+| Che tóc thật khi thử tóc | Xử lý khung camera và vẽ vùng da đầu bên dưới mẫu tóc PNG đang ghép |
 
 <a id="kien-truc"></a>
 ## 3. Kiến trúc hệ thống
@@ -154,10 +158,10 @@ flowchart TD
 4. Backend sửa chiều EXIF, chuyển RGB, thu ảnh về tối đa 1600 px mỗi cạnh. MediaPipe được cấu hình tối đa 2 mặt để phát hiện và từ chối ảnh không có đúng một mặt.
 5. Căn thẳng theo hai mắt, lấy vùng khuôn mặt từ contour, áp mặt nạ và thêm margin 0,1. Vùng crop quá nhỏ được từ chối.
 6. Crop thu tối đa 512 px, mã hóa JPEG quality 95 rồi giải mã bằng TensorFlow để thống nhất tiền xử lý. Dùng `resize_with_pad` về 300 × 300; làm tròn về uint8 rồi chuyển `float32` trong khoảng **0–255, không chia 255**.
-7. Chạy model trên ảnh gốc và ảnh lật ngang khi TTA bật; lấy trung bình xác suất. Chọn lớp có xác suất lớn nhất, so sánh ngưỡng của chính lớp đó.
+7. Chạy model trên ảnh gốc và ảnh lật ngang khi TTA bật; lấy trung bình xác suất. Chọn lớp có xác suất lớn nhất, chấp nhận khi xác suất cao nhất lớn hơn 50%.
 8. Nếu chấp nhận, trả dạng mặt và truy vấn danh mục tóc. Nếu không, trả `chap_nhan=false`, `dang_mat=null`, nhãn hiển thị “Không chắc chắn”. Không có mặt hoặc nhiều mặt cũng là kết quả nghiệp vụ có thể trả HTTP 200.
 
-Suy luận được bảo vệ bởi `threading.Lock` trong mỗi tiến trình. Khi một ảnh đang xử lý, yêu cầu khác có thể nhận 503 thay vì xếp hàng chờ. Giao diện giới hạn chờ lượt quét 60 giây; hủy chờ phía trình duyệt không bảo đảm dừng phép tính đang chạy tại backend.
+Suy luận được bảo vệ bởi `threading.Lock` trong mỗi tiến trình. Khi một ảnh đang xử lý, yêu cầu khác có thể chờ khóa tối đa 10 giây trước khi nhận 503. Giao diện giới hạn chờ lượt quét 60 giây; hủy chờ phía trình duyệt không bảo đảm dừng phép tính đang chạy tại backend.
 
 ### 4.2. Gợi ý kiểu tóc
 
@@ -171,11 +175,13 @@ Danh sách phù hợp có thể chứa mẫu chỉ có ảnh giới thiệu: `co
 
 ### 4.3. Thử tóc trên camera
 
-MediaPipe JavaScript chạy trong Web Worker, chế độ `VIDEO`, cấu hình tối đa 5 mặt. Bộ theo dõi duy trì định danh mặt và chỉ ghép tóc lên người đã quét được chấp nhận.
+MediaPipe chạy ở chế độ `VIDEO`, nhận diện tối đa 5 mặt. Trình duyệt tương thích dùng Web Worker. iPhone chạy nhận diện trên trang, và các trình duyệt khác có thể chuyển sang cách này nếu worker lỗi. Mẫu từ trang Khám phá hoặc Người nổi tiếng mở thẳng phòng thử và chờ nhận diện một người. Các nhóm Hợp khuôn mặt và Phá cách dựa vào kết quả quét.
 
-Canvas lấy độ rộng/chiều cao mặt và landmark trán số 10, dùng điểm neo của PNG cùng hệ số rộng, lệch ngang/dọc và góc hai mắt để biến đổi ảnh. Vị trí, độ rộng và góc được làm mượt theo thời gian. Giao diện hỗ trợ chỉnh kích thước, vị trí, góc xoay và độ sáng; xử lý lật ảnh tương ứng camera dạng gương.
+Canvas lấy landmark trán và kích thước mặt cùng điểm neo của PNG để ghép tóc. Người dùng chỉnh được kích thước, vị trí ngang/dọc, góc xoay và độ sáng. [`lop_da_dau.js`](tai_nguyen/thu_toc/lop_da_dau.js) phối hợp mô hình da đầu 3D và mặt nạ phân vùng để che tóc cũ trong ô Thử tóc. Khi vừa bật camera, đang quét hoặc đã bỏ tóc, hai ô hiển thị video gốc.
 
-Kết quả là ảnh tóc 2D chồng lên camera. Tóc thật ban đầu vẫn có thể lộ ra; góc quay lớn, vật che mặt, tóc dài hoặc mất landmark có thể ảnh hưởng chất lượng. Không có mô hình sinh tóc, xóa tóc thật hoặc mô phỏng che khuất 3D trong luồng này.
+Khi vùng mặt tối, bản sao dùng cho nhận diện được tăng sáng nhẹ. Ảnh camera và ảnh chụp giữ màu gốc. Kết quả phân vùng rỗng hoặc lệch được bỏ qua. Khi hụt dấu ngắn, lớp ghép giữ vị trí gần nhất khoảng 1 giây rồi mờ dần nếu vẫn chưa tìm lại được mặt. Khi có mặt khác trong khung trong khoảng hụt dấu, lớp ghép tạm ẩn để tránh bám nhầm.
+
+Điện thoại ở chế độ dọc hiện lớp phủ yêu cầu xoay ngang, có hình điện thoại và mũi tên chuyển động. Trang đăng nhập và đăng ký là ngoại lệ. Khi cầm ngang, phòng thử có hai nút chuyển **Ảnh thật** và **Thử tóc**, tự đưa khung ảnh thật ra khi quét; Photobooth xếp camera và khung xem ảnh cạnh nhau, khay ảnh cuộn ngang. Máy tính giữ bố cục hai khung.
 
 ### 4.4. Tách tóc để tạo mẫu người nổi tiếng
 
@@ -206,6 +212,8 @@ Worker không tự khởi động cùng web. Khi thiếu worker, tác vụ ở t
 
 Pipeline hiện thiên về giữ khối tóc nam ngắn và loại mai mỏng. Ảnh tóc chạm mép, tóc quá nhỏ hoặc không có vùng tóc đủ chắc chắn có thể bị từ chối. Có thể dùng PNG đã tách bên ngoài thay cho pipeline tự động.
 
+**Nhập từ nguồn trực tuyến.** Trang quản trị tìm theo tên hoặc nghệ danh, có thể gợi ý tên gần đúng để quản trị xác nhận. Hệ thống tìm trên Wikimedia Commons và bổ sung ảnh Flickr qua Openverse khi có kết quả phù hợp. Quản trị xem tên, ảnh, nguồn, tác giả và giấy phép trước khi chọn **Bắt đầu nhập**. Sau đó ứng dụng mới tải ảnh và thử tách tóc. Các công cụ này không đưa kết quả Google trực tiếp vào danh sách ảnh.
+
 ### 4.5. Chụp và lưu ảnh cá nhân
 
 Giao diện Canvas hỗ trợ ảnh đơn và ghép khung; module `chup_anh.js` tạo file kết quả và gửi khi người dùng chọn lưu. Backend:
@@ -215,6 +223,10 @@ Giao diện Canvas hỗ trợ ảnh đơn và ghép khung; module `chup_anh.js` 
 - Lưu tên UUID trong `anh_ca_nhan/`; lưu chủ sở hữu, tên, loại và kích thước vào `AnhDaChup`.
 - View đọc ảnh kiểm tra chủ sở hữu, trả `private, no-store`; tải file với `?tai=1`.
 - Xóa ảnh qua POST sau kiểm tra chủ sở hữu. Ảnh ngoài quyền truy cập trả 404.
+
+**Photobooth.** Basic chụp một ảnh. Photobooth ở chế độ **Chụp ngay** cũng chụp một ảnh. Khi chọn hẹn giờ, Photobooth chụp theo số ô của khung đang chọn. Người dùng có thể đổi tóc, chỉnh các thanh điều khiển và dùng ảnh trong khay để ghép khung.
+
+**QR và chia sẻ.** Tạo QR lưu một bản ảnh chia sẻ riêng rồi hiển thị mã. Người có liên kết QR mở được ảnh qua HTTPS khi máy chủ hoạt động. Ảnh chia sẻ trả `no-store`. Nút **Chia sẻ…** dùng bảng chia sẻ của thiết bị. Facebook và Instagram mở trang tương ứng, tải ảnh và thử sao chép `#haulonghair` để người dùng đăng trong ứng dụng đích.
 
 Ảnh quét AI không tự được ghi thành lịch sử phân loại trong các model hiện có. Ảnh cá nhân đã lưu là một chức năng lưu kết quả riêng.
 
@@ -294,7 +306,9 @@ Sơ đồ thể hiện quan hệ nghiệp vụ; bảng nối M2M và các bảng
 | `tep_tai_len/kieu_toc/anh_thu_toc/` | PNG mẫu tóc | Upload thủ công hoặc worker tạo |
 | `tep_tai_len/nguoi_noi_tieng/anh_goc/` | Ảnh đầu vào tác vụ | Tạo khi quản trị gửi ảnh |
 | `tep_tai_len/nguoi_noi_tieng/anh_dai_dien/` | Vị trí ảnh đại diện theo model | Khi trường được sử dụng; form hồ sơ hiện không mở trường ảnh này |
-| `anh_ca_nhan/` | PNG ảnh riêng đã chụp | Tạo khi người dùng lưu ảnh; không nằm dưới MEDIA_ROOT mặc định |
+| `anh_ca_nhan/` | PNG ảnh riêng đã chụp | Tạo khi người dùng lưu ảnh; kiểm tra chủ sở hữu khi truy cập |
+| `private_photobooth_qr/` | PNG hoặc JPEG đã tạo liên kết QR | Lưu riêng và mở bằng URL UUID qua view chia sẻ |
+| `GopY` trong SQLite | Chủ đề, nội dung, mức hài lòng và liên hệ nếu có | Lưu khi tài khoản người dùng gửi góp ý |
 
 Database lưu đường dẫn/tên file và thuộc tính, không chứa nhị phân ảnh. Sao lưu riêng DB mà thiếu file sẽ làm bản ghi còn nhưng ảnh không hiển thị. Xóa bản ghi qua ORM không mặc định đảm bảo mọi file media liên quan đã bị xóa; cần đánh giá và dọn file mồ côi bằng quy trình riêng.
 
@@ -735,6 +749,16 @@ Thành công 201 có `thanh_cong=true` và `anh` gồm `ma`, `ten`, `kieu`, `chi
 
 `q` tối đa 100 ký tự sau trim. Tìm theo tên/tên khác của người nổi tiếng có chuẩn hóa bỏ dấu và chữ thường; phần tên kiểu tóc dùng `icontains`. `ma` lọc mã **kiểu tóc**, không phải mã hồ sơ; mã sai định dạng dẫn tới tập kết quả rỗng. Dữ liệu chỉ gồm mẫu có PNG và được phép hiển thị.
 
+**QR Photobooth và góp ý**
+
+| Tuyến | Phương thức | Chức năng |
+| :--- | :--- | :--- |
+| `/qr-anh/tao/` | POST | Tạo mã từ ảnh đã chọn trong Photobooth; cần đăng nhập và CSRF |
+| `/qr-anh/ma/<uuid>/` | GET | Xem mã QR |
+| `/qr-anh/anh/<uuid>/` | GET | Mở ảnh chia sẻ bằng liên kết |
+| `/gop-y/gui/` | POST | Gửi góp ý từ tài khoản người dùng thông thường |
+| `/admin/gop-y/` | GET | Đọc và lọc phản hồi; cần quyền xem góp ý |
+
 ### 12.6. Tuyến quản trị
 
 Mọi tuyến dưới `/admin/` đều qua kiểm tra tài khoản hoạt động/staff và quyền tương ứng. Khi chưa đăng nhập, thường redirect tới trang đăng nhập; thiếu quyền trả 403. Các form dùng URL-encoded hoặc multipart khi có upload, kèm CSRF.
@@ -773,11 +797,10 @@ Không có endpoint xóa tóc thật được công bố trong phiên bản này
 
 ### 13.1. Mức xác minh hiện tại
 
-- Đã đọc và đối chiếu tĩnh các tuyến, views, models/migrations, form, cấu hình, pipeline AI và phần giao diện liên quan.
-- Toàn bộ file Python trong ZIP mã nguồn được parse bằng AST, không phát hiện lỗi cú pháp. Kiểm tra này không import thư viện, không chạy Django và không chứng minh chức năng đúng.
-- SHA-256 của 6 JSON cấu hình/metadata thuộc manifest trong ZIP bổ sung đều khớp.
-- Chưa chạy ứng dụng, migrations, suy luận Keras/ONNX, camera, worker hay test đầu cuối trong môi trường biên soạn.
-- `tests.py` của 3 ứng dụng chỉ là khung `TestCase` mặc định, chưa có ca kiểm thử. Không có căn cứ gắn badge build passing hoặc coverage.
+- Đã chạy kiểm tra Django và xác nhận website công khai trả HTTPS, danh mục và tài nguyên camera tải được.
+- Đã thử đăng nhập qua tên miền, phân tích khuôn mặt với ảnh mẫu, lưu ảnh Photobooth, kiểm tra ảnh riêng, giải mã QR mở đúng ảnh và gửi góp ý. Dữ liệu kiểm tra đã được dọn sau khi chạy.
+- Đã mô phỏng chuyển chiều iPhone/Android, chuyển khung camera khi quét và xử lý khi khuôn mặt mất dấu ngắn. Chưa có ma trận thiết bị thật cho camera, QR và chia sẻ.
+- Bộ `tests.py` chưa có các ca kiểm thử tự động đầy đủ. Kiểm tra triển khai và mô phỏng ở trên không thay thế kiểm thử hồi quy.
 
 ### 13.2. Các lệnh kiểm tra dành cho môi trường đã đủ thư viện
 
@@ -814,7 +837,7 @@ Với các file test hiện tại, có thể không phát hiện ca test nào. K
 | :--- | :--- | :--- |
 | Tài khoản | Đăng ký email đã dùng, mật khẩu sai, đăng xuất | Báo lỗi phù hợp/phiên được kết thúc |
 | Dạng mặt | Ảnh 1 mặt, không mặt, nhiều mặt, ảnh lỗi | Nhận dạng hoặc từ chối đúng nhánh |
-| Ngưỡng | Kết quả dưới ngưỡng lớp | Không chắc chắn, không gợi ý như đã chấp nhận |
+| Ngưỡng | Kết quả không vượt 50% | Không chắc chắn, không gợi ý như đã chấp nhận |
 | Danh mục | Mẫu ẩn, thiếu PNG, chưa gán dạng mặt | Lọc theo đúng điều kiện |
 | Camera | Từ chối quyền, thiếu bundle/WASM, mất dấu | Thông báo lỗi, không ghép lên vị trí sai |
 | Mô phỏng | Thử/chỉnh mẫu, quay nhẹ, người rời khung | Tóc bám theo thiết kế hoặc dừng vẽ khi mất dấu |
@@ -828,19 +851,13 @@ Với các file test hiện tại, có thể không phát hiện ca test nào. K
 <a id="van-hanh"></a>
 ## 14. Triển khai và vận hành
 
-Bộ nguồn hiện thể hiện cách chạy local bằng Django development server; chưa có Dockerfile/Compose, cấu hình dịch vụ production hay kết quả kiểm chứng ARM64. File ASGI/WSGI là điểm tích hợp, không đồng nghĩa đã có một phương án deploy hoàn chỉnh.
+[haulonghair.id.vn](https://haulonghair.id.vn) chạy trên máy Windows, dùng **Waitress** phục vụ Django trên loopback và **Cloudflare Tunnel** công khai website bằng HTTPS. Cấu hình triển khai nằm trong `config/settings_tunnel.py` và `config/urls_tunnel.py`. Bản production chuyển HTTP sang HTTPS, bật cookie an toàn và dùng WhiteNoise cho tài nguyên tĩnh. `collectstatic` dùng danh sách tài nguyên được phép công khai; model backend được nạp từ thư mục riêng.
 
-Những điểm phải hoàn thiện trước khi cung cấp dịch vụ công khai:
-
-- `settings.py` đang có `DEBUG=True`, `ALLOWED_HOSTS=[]` và khóa Django hardcode phục vụ development. Cần cấu hình deployment riêng, không chép khóa vào tài liệu hay dùng nguyên trạng cho production.
-- Tổ chức phục vụ static/media và HTTPS. Hiện chưa có `STATIC_ROOT`; media được serve bằng URL helper trong DEBUG.
-- Giữ bền vững `db.sqlite3`, `tep_tai_len/`, `anh_ca_nhan/` và tài nguyên model, sao lưu đồng bộ DB với file.
-- Chạy worker tách tóc riêng, có giám sát tiến trình và kiểm tra tác vụ bị kẹt nếu tiến trình bị tắt cưỡng bức.
-- Model được giữ theo tiến trình; tăng số web worker có thể tăng số bản model và RAM. Khóa suy luận là khóa trong process, không phải khóa toàn bộ nhiều process.
-- Đánh giá cạnh tranh ghi SQLite, thời gian xử lý và tài nguyên khi web/worker chạy đồng thời trước khi tăng tải.
-- Đánh giá quyền file và cách phân phối media. Ảnh cá nhân đi qua view kiểm tra chủ sở hữu; media danh mục không có cơ chế riêng tư tương tự.
-
-Các mục trên là yêu cầu chuẩn bị vận hành từ cấu hình hiện có, không phải hướng dẫn deploy đã kiểm chứng hay tuyên bố bảo mật hoàn chỉnh.
+- Bản đang hoạt động phụ thuộc máy chủ Windows và tunnel đang kết nối. QR tạo trên tên miền công khai có thể mở từ mạng khác. QR tạo từ localhost vẫn chứa địa chỉ local.
+- Giữ khóa Django ổn định cho môi trường deploy và nạp qua biến môi trường `DJANGO_SECRET_KEY` hoặc cấu hình riêng của máy chủ. Lưu token Cloudflare ngoài kho Git.
+- Sao lưu database cùng `tep_tai_len/`, `anh_ca_nhan/` và `private_photobooth_qr/` nếu cần giữ dữ liệu hiện hành. Khi cài mới, chạy migration rồi tạo tài khoản và dữ liệu mẫu riêng.
+- Chạy `python manage.py collectstatic --settings=config.settings_tunnel --noinput` khi cập nhật tài nguyên công khai. Django chạy qua Waitress với cấu hình production, còn pipeline tách tóc hàng đợi có tiến trình riêng.
+- Bản mới nhất trên GitHub đã bỏ database, ảnh cá nhân và tệp môi trường. Các bí mật từng ghi vào commit cũ cần đổi. Việc gỡ trong commit mới không xóa bản sao lịch sử.
 
 <a id="loi-thuong-gap"></a>
 ## 15. Lỗi thường gặp
@@ -859,7 +876,7 @@ Các tình huống dưới đây được suy ra từ điều kiện và thông 
 | 401 hoặc chuyển đăng nhập | Chưa có/hết session | Kiểm tra tài khoản đang đăng nhập | Đăng nhập lại |
 | 403 khi POST | CSRF thiếu/sai, hoặc thiếu quyền admin | Xem response và form/token | Tải lại trang, gửi token đúng phiên; cấp đúng quyền nếu là admin |
 | AI trả 503 đang xử lý | Khóa suy luận đang bận | Log server, chờ lượt đang chạy | Thử lại sau; không gửi liên tục nhiều ảnh |
-| Không chắc chắn | Thiếu/multiple face, crop nhỏ hoặc dưới ngưỡng lớp | `thong_bao`, `chap_nhan`, xác suất | Chụp một người rõ mặt và đủ sáng; không tự hạ ngưỡng để ép kết quả |
+| Không chắc chắn | Thiếu/multiple face, crop nhỏ hoặc không vượt 50% | `thong_bao`, `chap_nhan`, xác suất | Chụp một người rõ mặt và đủ sáng; không tự hạ ngưỡng để ép kết quả |
 | Không có tóc gợi ý | Danh mục/quan hệ dạng mặt trống hoặc mẫu bị ẩn | Kiểm tra admin | Bổ sung mẫu và gán dạng mặt; bật hiển thị |
 | Có mẫu nhưng không thử được | Chưa có PNG hoặc file media thiếu | `co_the_thu`, URL ảnh | Bổ sung PNG và file tương ứng |
 | Tách tóc chờ mãi | Worker chưa chạy | Cửa sổ worker và trạng thái tác vụ | Chạy `manage.py xu_ly_tach_toc` |
@@ -878,18 +895,16 @@ Các tình huống dưới đây được suy ra từ điều kiện và thông 
 - Bộ phân loại chỉ có 5 lớp; không phải nhận diện danh tính, giới tính hay chẩn đoán đặc điểm y khoa. “Không chắc chắn” dựa trên landmark/ngưỡng, chưa có đánh giá OOD chuyên biệt trong tài liệu được cung cấp.
 - Chất lượng ảnh, tóc che mặt, tư thế, mặt nhỏ và số người ảnh hưởng tiền xử lý. Theo dõi nhiều mặt trên camera không có nghĩa backend phân loại nhiều mặt trong một ảnh.
 - Gợi ý là quan hệ được biên soạn trong DB; chưa có căn cứ về một recommender học sở thích người dùng.
-- Mô phỏng 2D còn thấy tóc gốc và hạn chế khi quay nghiêng/che khuất; không có khôi phục da đầu hay hình học 3D.
+- Mẫu tóc ghép là PNG 2D. Phần che tóc cũ dùng lớp da đầu và mặt nạ, có thể còn lộ viền khi quay nghiêng, tóc che mặt hoặc hình camera thiếu nét.
 - Tách tóc ưu tiên khối tóc ngắn, bỏ mai mỏng; không bảo đảm mọi kiểu tóc dài, tóc tơ, nền phức tạp đều tách tốt.
 - Thiếu lockfile, quy trình cài sạch đã kiểm thử và bộ test tự động thực chất. Metadata runtime có sai khác phiên bản cần kiểm chứng.
 - Bộ nguồn rút gọn không kèm trọng số, DB và ảnh demo; người nhận cần chuẩn bị thêm tài nguyên và danh mục.
 - Worker dựa trên DB, chưa có cơ chế điều phối dịch vụ production hoặc bảo đảm khôi phục tự động sau mọi kiểu dừng cưỡng bức.
 - Chưa có benchmark độc lập cho độ chính xác test, chất lượng tách, độ trễ, RAM hay tải đồng thời.
 
-### 16.2. Xóa tóc thật — chưa hoàn thiện, hiện không khả dụng
+### 16.2. Giới hạn của phần che tóc thật
 
-Tính năng nằm trong phạm vi đề tài/báo cáo với mục tiêu loại bỏ vùng tóc trên ảnh để hỗ trợ thử kiểu tóc mới. Theo thông tin phạm vi do chủ dự án cung cấp, tính năng từng được nghiên cứu hoặc thử nghiệm nhưng chưa hoàn thiện. Code xử lý và tài nguyên mô hình liên quan đã được gỡ khỏi phiên bản hiện tại để giảm dung lượng và yêu cầu tài nguyên.
-
-**Trạng thái: Chưa hoàn thiện — không khả dụng trong phiên bản hiện tại.** Không có hướng dẫn sử dụng, endpoint hiện hành hoặc yêu cầu cài lại model cho tính năng này. Không sử dụng kết quả thử nghiệm cũ để khẳng định khả năng hoạt động của phiên bản hiện tại. Tách tóc thành PNG vẫn là một luồng riêng còn được triển khai.
+Lớp da đầu hiện được dựng trong phòng thử khi mẫu tóc đang ghép. Chất lượng phụ thuộc landmark, ánh sáng và mặt nạ phân vùng. Tính năng tách tóc quản trị là luồng riêng, dùng ảnh nguồn để tạo PNG mẫu.
 
 ### 16.3. Hướng phát triển dự kiến
 
@@ -901,8 +916,8 @@ Tính năng nằm trong phạm vi đề tài/báo cáo với mục tiêu loại 
 - [ ] Kiểm thử tự động phân quyền, CSRF, ảnh riêng, ngưỡng và vòng đời tác vụ.
 - [ ] Đánh giá camera/ghép tóc trên các thiết bị, điều kiện sáng và góc quay khác nhau.
 - [ ] Đo hiệu năng thực tế, tối ưu AI/worker dựa trên số đo và cải thiện khôi phục tác vụ.
-- [ ] Chuẩn bị cấu hình production, static/media, HTTPS, backup và giám sát tiến trình.
-- [ ] Tiếp tục nghiên cứu xóa tóc thật khi đủ điều kiện; chỉ cung cấp lại sau đánh giá và tích hợp hoàn chỉnh.
+- [ ] Bổ sung sao lưu định kỳ, giám sát Waitress/Cloudflare Tunnel và kiểm thử khôi phục.
+- [ ] Đánh giá lớp da đầu và ghép tóc trên tóc dài, góc nghiêng và camera chất lượng thấp.
 
 <a id="tham-khao"></a>
 ## 17. Đóng góp, tham khảo, tác giả và giấy phép
