@@ -1,6 +1,8 @@
 export function khoiTaoChupAnh({
     nguon,
     sanSang,
+    moPhienToc,
+    thanhChinhToc,
     conKieuToc = sanSang
 }) {
     const phong = document.getElementById("phong_chup_anh");
@@ -12,6 +14,21 @@ export function khoiTaoChupAnh({
     const xem = el("xem_camera");
     const ketQua = el("ket_qua");
     const banXuat = document.createElement("canvas");
+    const mauNutQR = document.getElementById("ca_mau_nut_qr");
+    const nutTaoQR = mauNutQR?.content.firstElementChild?.cloneNode(true);
+    if (nutTaoQR) el("tai").after(nutTaoQR);
+    let dangTaoQR = false;
+    let maQRDaTao = null;
+    const cacNutNhomToc = Array.from(el("nhom_toc").children);
+    const cacThanhChinhToc = thanhChinhToc.map(([goc, ten]) => {
+        const nhan = document.createElement("label");
+        const thanh = goc.cloneNode();
+        thanh.removeAttribute("id");
+        thanh.oninput = () => { goc.value = thanh.value; };
+        nhan.append(ten, thanh);
+        el("cac_thanh_toc").append(nhan);
+        return { goc, thanh };
+    });
 
     const mauSac = {
         xanh: ["#edf4e9", "#284d39", "HAULONGHAIR"],
@@ -56,7 +73,224 @@ export function khoiTaoChupAnh({
     let tepChiaSeSanSang = null;
     let dangChiaSe = false;
     let henChiaSe = null;
-    let biKhoa = false;
+    let matToc = false;
+    let daChupXong = false;
+    let phienToc = null;
+    let nutMoChonToc = null;
+    let dangGhepToc = false;
+    let luotChonToc = 0;
+    let nhomToc = null;
+    let ketQuaTocNguoi = null;
+    let timTocDangChay = null;
+
+    function soAnhMoiLuot() {
+        return cheDo === "khung" && Number(el("hen_gio").value) > 0
+            ? boCuc.so
+            : 1;
+    }
+
+    function capNhatNutChup() {
+        const so = soAnhMoiLuot();
+        el("chup").textContent = so > 1
+            ? "📷 Chụp thêm " + so + " ảnh"
+            : "📷 Chụp ảnh";
+        el("chup").disabled = dangChup || matToc || !el("chon_toc").hidden;
+        el("hang_toc").hidden = matToc;
+        el("doi_toc").hidden = !daChupXong || matToc;
+        el("doi_toc").disabled = dangChup;
+    }
+
+    function trangThaiChonToc(text = "") {
+        const trangThai = el("trang_thai_toc");
+        trangThai.textContent = text;
+        trangThai.hidden = !text;
+    }
+
+    function dongChonToc(traTieuDiem = true) {
+        luotChonToc++;
+        dangGhepToc = false;
+        huyTimTocNguoi();
+        nhomToc = null;
+        ketQuaTocNguoi = null;
+        el("tim_toc_nguoi").reset();
+        el("chon_toc").hidden = true;
+        el("khoi_khay").hidden = false;
+        el("danh_sach_toc").replaceChildren();
+        trangThaiChonToc();
+        el("ghep_lai_toc").setAttribute("aria-expanded", "false");
+        el("doi_toc").setAttribute("aria-expanded", "false");
+        capNhatNutChup();
+
+        if (traTieuDiem && phong.open) {
+            const nut = nutMoChonToc;
+            if (nut && !nut.hidden && !nut.closest("[hidden]")) {
+                nut.focus();
+            } else {
+                el("chup").focus();
+            }
+        }
+
+        nutMoChonToc = null;
+    }
+
+    function moChonToc(nutMo) {
+        if (dangChup || !phienToc) return;
+
+        if (!el("chon_toc").hidden) {
+            el("tieu_de_chon_toc").focus();
+            return;
+        }
+
+        nutMoChonToc = nutMo;
+        nutMo.setAttribute("aria-expanded", "true");
+        el("nhom_toc").hidden = !phienToc.ketQuaQuet;
+        el("khoi_khay").hidden = true;
+        el("chon_toc").hidden = false;
+        hienNhomToc(phienToc.ketQuaQuet ? "hop" : "nguoi");
+        capNhatNutChup();
+        el("tieu_de_chon_toc").focus();
+    }
+
+    function veDanhSachToc(cacToc) {
+        const danhSach = el("danh_sach_toc");
+        danhSach.replaceChildren();
+        const daHien = new Set();
+        for (const toc of cacToc) {
+            if (!toc?.anh_thu_toc) continue;
+            const ma = toc.ma ?? toc.anh_thu_toc;
+            if (daHien.has(String(ma))) continue;
+            daHien.add(String(ma));
+
+            const the = document.createElement("article");
+            the.className = "ca-kieu-toc";
+
+            const anh = document.createElement("img");
+            anh.src = toc.anh_gioi_thieu || toc.anh_thu_toc;
+            anh.alt = "";
+            anh.loading = "lazy";
+            the.append(anh);
+
+            const ten = document.createElement("strong");
+            ten.textContent = toc.ten;
+            const b = taoNut("Thử kiểu tóc này", async () => {
+                if (dangGhepToc) return;
+
+                const maLuot = ++luotChonToc;
+                const conMo = () => phong.open && maLuot === luotChonToc;
+                dangGhepToc = true;
+                danhSach.querySelectorAll("button").forEach(nut => { nut.disabled = true; });
+                trangThaiChonToc("Đang ghép tóc…");
+
+                try {
+                    await phienToc.ghep(toc, conMo);
+                    if (!conMo()) return;
+                    theoDoiMatToc();
+                    dongChonToc();
+                } catch (e) {
+                    if (conMo()) trangThaiChonToc(e.message);
+                } finally {
+                    if (conMo()) {
+                        dangGhepToc = false;
+                        danhSach.querySelectorAll("button").forEach(nut => { nut.disabled = false; });
+                        b.focus();
+                    }
+                }
+            });
+            b.setAttribute("aria-label", "Thử kiểu tóc " + toc.ten);
+            the.append(ten, b);
+            danhSach.append(the);
+        }
+
+        return daHien.size;
+    }
+
+    function huyTimTocNguoi() {
+        timTocDangChay?.abort();
+        timTocDangChay = null;
+        el("tim_toc_nguoi").removeAttribute("aria-busy");
+    }
+
+    function hienNhomToc(nhom) {
+        if (dangGhepToc || nhom === nhomToc || !phienToc) return;
+        if (nhom !== "nguoi" && !phienToc.ketQuaQuet) return;
+
+        huyTimTocNguoi();
+        nhomToc = nhom;
+        for (const nut of cacNutNhomToc) {
+            nut.setAttribute("aria-pressed", String(nut.dataset.nhomToc === nhom));
+        }
+
+        const laNguoi = nhom === "nguoi";
+        el("tim_toc_nguoi").hidden = !laNguoi;
+        el("trang_toc_nguoi").hidden = true;
+        trangThaiChonToc();
+
+        if (laNguoi) {
+            veKetQuaTocNguoi();
+        } else if (!veDanhSachToc(phienToc.ketQuaQuet[nhom])) {
+            trangThaiChonToc("Chưa có kiểu tóc trong nhóm này.");
+        }
+    }
+
+    function veKetQuaTocNguoi() {
+        const k = ketQuaTocNguoi?.duLieu;
+        el("trang_toc_nguoi").hidden = !(k?.co_truoc || k?.co_sau);
+        el("toc_nguoi_truoc").disabled = !k?.co_truoc;
+        el("toc_nguoi_sau").disabled = !k?.co_sau;
+        el("so_trang_toc_nguoi").textContent = k ? k.trang + " / " + k.tong_trang : "";
+
+        if (!veDanhSachToc(k?.cac_kieu_toc || []) && k) {
+            trangThaiChonToc("Chưa tìm thấy tóc đã tách của người này.");
+        }
+    }
+
+    async function timTocNguoi(tuKhoa, trang) {
+        if (!tuKhoa || dangGhepToc || nhomToc !== "nguoi" || el("chon_toc").hidden) return;
+
+        huyTimTocNguoi();
+        const dieuKhien = new AbortController();
+        timTocDangChay = dieuKhien;
+        el("tim_toc_nguoi").setAttribute("aria-busy", "true");
+        el("danh_sach_toc").replaceChildren();
+        el("trang_toc_nguoi").hidden = true;
+        trangThaiChonToc("Đang tìm kiểu tóc…");
+
+        try {
+            const duLieu = await phienToc.timTocNguoi(tuKhoa, trang, dieuKhien.signal);
+            if (timTocDangChay !== dieuKhien) return;
+
+            ketQuaTocNguoi = { tuKhoa, duLieu };
+            trangThaiChonToc();
+            veKetQuaTocNguoi();
+        } catch (e) {
+            if (timTocDangChay !== dieuKhien) return;
+            veKetQuaTocNguoi();
+            trangThaiChonToc(e.message);
+        } finally {
+            if (timTocDangChay === dieuKhien) huyTimTocNguoi();
+        }
+    }
+
+    function doiTrangTocNguoi(buoc) {
+        if (!ketQuaTocNguoi) return;
+        const { tuKhoa, duLieu } = ketQuaTocNguoi;
+        return timTocNguoi(tuKhoa, Number(duLieu.trang) + buoc);
+    }
+
+    for (const nut of cacNutNhomToc) {
+        nut.onclick = () => hienNhomToc(nut.dataset.nhomToc);
+    }
+
+    el("tim_toc_nguoi").onsubmit = e => {
+        e.preventDefault();
+        return timTocNguoi(el("tu_khoa_toc").value.trim(), 1);
+    };
+    el("toc_nguoi_truoc").onclick = () => doiTrangTocNguoi(-1);
+    el("toc_nguoi_sau").onclick = () => doiTrangTocNguoi(1);
+    el("ghep_lai_toc").onclick = () => moChonToc(el("ghep_lai_toc"));
+    el("doi_toc").onclick = () => moChonToc(el("doi_toc"));
+    el("dong_chon_toc").onclick = () => dongChonToc();
+    el("hen_gio").onchange = capNhatNutChup;
 
     function bao(text) {
         el("thong_bao").textContent = text;
@@ -539,6 +773,12 @@ export function khoiTaoChupAnh({
     }
 
     function capNhatNut() {
+        if (nutTaoQR) {
+            nutTaoQR.disabled = !coTheXuat || dangTaoQR || !nutTaoQR.dataset.urlTao;
+            nutTaoQR.textContent = dangTaoQR ? "Đang tạo…" : "Tạo mã QR";
+            nutTaoQR.setAttribute("aria-busy", String(dangTaoQR));
+        }
+
         for (const ten of [
             "tai",
             "luu",
@@ -592,9 +832,7 @@ export function khoiTaoChupAnh({
             ? "Khung ảnh của bạn"
             : "Ảnh đang chọn";
 
-        el("chup").textContent = mode === "khung"
-            ? "📷 Chụp thêm " + boCuc.so + " ảnh"
-            : "📷 Chụp ảnh";
+        capNhatNutChup();
 
         datO(oChon);
         veAnh();
@@ -781,20 +1019,19 @@ export function khoiTaoChupAnh({
     }
 
     async function chup() {
-        if (dangChup) return;
+        if (dangChup || el("chup").disabled) return;
 
         await anhSanSang;
 
-        if (dangChup) return;
+        if (!phong.open || dangChup || el("chup").disabled || theoDoiMatToc()) return;
 
         dangChup = true;
 
         const ma = ++luot;
-        const so = cheDo === "khung"
-            ? boCuc.so
-            : 1;
+        const so = soAnhMoiLuot();
+        const thoiGian = Number(el("hen_gio").value);
 
-        el("chup").disabled = true;
+        capNhatNutChup();
         el("huy").disabled = false;
 
         for (const ten of ["don", "khung", "hen_gio"]) {
@@ -812,16 +1049,9 @@ export function khoiTaoChupAnh({
                     " · Sẵn sàng tạo dáng."
                 );
 
-                await demNguoc(
-                    Number(el("hen_gio").value),
-                    ma
-                );
-                                if (biKhoa || !conKieuToc()) {
-                    khoaPhongChup();
-
-                    throw Error(
-                        "Đã mất kiểu tóc. Thoát về phòng thử tóc để quét lại."
-                    );
+                await demNguoc(thoiGian, ma);
+                if (theoDoiMatToc() || ma !== luot || !phong.open) {
+                    throw Error("Đã dừng chụp.");
                 }
 
                 const goc = nguon();
@@ -886,6 +1116,7 @@ export function khoiTaoChupAnh({
                     )
                 };
 
+                if (ma !== luot || !phong.open) throw Error("Đã dừng chụp.");
                 await ghiKho(anh);
 
                 cacAnh.unshift(anh);
@@ -904,19 +1135,22 @@ export function khoiTaoChupAnh({
 
                 el("xem_camera").parentElement
                     .classList.remove("ca-nhay");
+
+                if (ma !== luot || !phong.open) throw Error("Đã dừng chụp.");
             }
 
+            daChupXong = true;
             bao(
                 "Đã chụp xong. Bạn có thể chụp thêm hoặc chọn ảnh trong khay để ghép."
             );
 
         } catch (e) {
-            loi(e);
+            if (phong.open) loi(e);
 
         } finally {
             dangChup = false;
 
-            el("chup").disabled = false;
+            capNhatNutChup();
             el("huy").disabled = true;
             el("dem").textContent = "";
 
@@ -1026,6 +1260,69 @@ export function khoiTaoChupAnh({
         }
     };
 
+    async function taoQR() {
+        if (!coTheXuat || dangTaoQR || !nutTaoQR.dataset.urlTao) return;
+
+        const tabQR = window.open("about:blank", "_blank");
+        if (!tabQR) {
+            bao("Trình duyệt đang chặn tab mới. Cho phép mở tab rồi bấm Tạo mã QR lại.");
+            return;
+        }
+
+        dangTaoQR = true;
+        capNhatNut();
+
+        try {
+            tabQR.opener = null;
+            const phien = maBanXuat;
+            const dinhDang = el("dinh_dang").value;
+
+            if (maQRDaTao?.phien !== phien || maQRDaTao.dinhDang !== dinhDang) {
+                const ten = tenTep();
+                const anh = await tepXuat();
+                const form = new FormData();
+                form.append("anh", anh, ten);
+
+                const token = document.querySelector(
+                    "#bao_ve_quet [name=csrfmiddlewaretoken]"
+                )?.value;
+                const r = await fetch(nutTaoQR.dataset.urlTao, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "X-CSRFToken": token || "" },
+                    body: form
+                });
+
+                if (!r.headers.get("content-type")?.includes("application/json")) {
+                    throw Error("Không tạo được mã QR. Kiểm tra đăng nhập hoặc dung lượng ảnh.");
+                }
+
+                const k = await r.json();
+                if (!r.ok || !k.thanh_cong || !k.url_ma) {
+                    throw Error(k.thong_bao || "Không tạo được mã QR.");
+                }
+
+                const url = new URL(k.url_ma, location.href);
+                if (!["http:", "https:"].includes(url.protocol) || url.origin !== location.origin) {
+                    throw Error("Đường dẫn mã QR không hợp lệ.");
+                }
+
+                maQRDaTao = { phien, dinhDang, url: url.href };
+            }
+
+            if (!tabQR.closed) tabQR.location.replace(maQRDaTao.url);
+        } catch (e) {
+            if (!tabQR.closed) tabQR.close();
+            loi(e);
+        } finally {
+            dangTaoQR = false;
+            capNhatNut();
+        }
+    }
+
+    if (nutTaoQR) nutTaoQR.addEventListener("click", taoQR);
+
+
     el("luu").onclick = async () => {
         if (dangLuu) return;
 
@@ -1058,6 +1355,8 @@ export function khoiTaoChupAnh({
         }
     };
 
+    const HASHTAG_CHIA_SE = "#haulonghair";
+
     function taiVaMo(dich) {
         if (!tepChiaSeSanSang) {
             bao(
@@ -1065,6 +1364,8 @@ export function khoiTaoChupAnh({
             );
             return;
         }
+
+        if (dich) navigator.clipboard?.writeText(HASHTAG_CHIA_SE).catch(() => {});
 
         if (dich) {
             window.open(
@@ -1086,13 +1387,14 @@ export function khoiTaoChupAnh({
             (
                 dich
                     ? "Trong " + dich +
-                      ", chọn Tạo bài viết rồi chọn ảnh vừa tải. Trang web không tự đính kèm ảnh."
+                      ", chọn ảnh vừa tải và dán " + HASHTAG_CHIA_SE + " vào nội dung bài viết."
                     : "Mở ứng dụng bạn muốn và chọn ảnh vừa tải để đăng."
             )
         );
+
     }
 
-    async function chiaSe(dich) {
+    async function chiaSe() {
         if (dangChiaSe) return;
 
         const file = tepChiaSeSanSang;
@@ -1115,25 +1417,21 @@ export function khoiTaoChupAnh({
         } catch {}
 
         if (!hoTro) {
-            taiVaMo(dich);
+            taiVaMo();
             return;
         }
 
         dangChiaSe = true;
         capNhatNut();
 
-        bao(
-            dich
-                ? "Chọn " + dich +
-                  " trong bảng chia sẻ nếu ứng dụng có xuất hiện."
-                : "Chọn ứng dụng trong bảng chia sẻ của thiết bị."
-        );
+        bao("Chọn ứng dụng trong bảng chia sẻ của thiết bị.");
 
         try {
             // Gọi trực tiếp trong thao tác bấm.
             await navigator.share({
                 files: [file],
-                title: "Ảnh thử tóc HAULONGHAIR"
+                title: "Ảnh thử tóc HAULONGHAIR",
+                text: HASHTAG_CHIA_SE
             });
 
             bao(
@@ -1153,10 +1451,8 @@ export function khoiTaoChupAnh({
 
             el("thong_bao").append(
                 taoNut(
-                    dich
-                        ? "Tải ảnh và mở " + dich
-                        : "Tải ảnh để đăng",
-                    () => taiVaMo(dich)
+                    "Tải ảnh để đăng",
+                    () => taiVaMo()
                 )
             );
 
@@ -1171,9 +1467,9 @@ export function khoiTaoChupAnh({
         capNhatNut();
     };
 
-    el("chia_se").onclick = () => chiaSe("");
-    el("facebook").onclick = () => chiaSe("Facebook");
-    el("instagram").onclick = () => chiaSe("Instagram");
+    el("chia_se").onclick = chiaSe;
+    el("facebook").onclick = () => taiVaMo("Facebook");
+    el("instagram").onclick = () => taiVaMo("Instagram");
 
     el("dong_anh_lon").onclick = () => {
         el("anh_lon").hidden = true;
@@ -1184,36 +1480,27 @@ export function khoiTaoChupAnh({
 
         chanTro = null;
     };
-        function khoaPhongChup() {
-        if (biKhoa) return;
 
-        biKhoa = true;
+    function theoDoiMatToc() {
+        const daMatToc = !conKieuToc();
+        if (matToc === daMatToc) return matToc;
 
-        // Dừng lượt chụp và việc chuẩn bị ảnh chia sẻ.
-        luot++;
-        clearTimeout(henChiaSe);
-        tepChiaSeSanSang = null;
+        matToc = daMatToc;
+        el("bao_mat_toc").hidden = !matToc;
 
-        el("dem").textContent = "";
+        if (matToc && dangChup) {
+            luot++;
+            el("dem").textContent = "";
+        }
 
-        // Khóa toàn bộ khu vực chức năng.
-        el("noi_dung").hidden = true;
-        el("noi_dung").inert = true;
-
-        // Chỉ để thông báo và nút thoát.
-        el("bao_mat_toc").hidden = false;
-        el("dong").disabled = false;
-        el("dong").focus();
+        capNhatNutChup();
+        return matToc;
     }
 
     function xemTrucTiep() {
-                if (!phong.open) return;
+        if (!phong.open) return;
 
-        if (!conKieuToc()) {
-            khoaPhongChup();
-            return;
-        }
-
+        theoDoiMatToc();
         const c = nguon();
         
 
@@ -1253,18 +1540,19 @@ export function khoiTaoChupAnh({
             );
             return;
         }
-                // Chỉ mở lại chức năng khi đã có tóc hợp lệ.
-        biKhoa = false;
 
-        el("noi_dung").hidden = false;
-        el("noi_dung").inert = false;
+        matToc = false;
+        phienToc = moPhienToc();
+        for (const { goc, thanh } of cacThanhChinhToc) {
+            thanh.value = goc.value;
+        }
         el("bao_mat_toc").hidden = true;
+        dongChonToc(false);
 
         tieuDiemCu = document.activeElement;
 
         phong.showModal();
 
-        
         doiCheDo(cheDo);
         xemTrucTiep();
 
@@ -1284,6 +1572,9 @@ export function khoiTaoChupAnh({
     phong.addEventListener("close", () => {
         luot++;
         cancelAnimationFrame(vong);
+        dongChonToc(false);
+        phienToc?.dong();
+        phienToc = null;
         el("dem").textContent = "";
         tieuDiemCu?.focus();
     });

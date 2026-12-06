@@ -27,6 +27,12 @@
 </div>
 
 <div class="hang-nut nt-cach">
+    {% if perms.kieu_toc.add_kieutoc %}
+        <a class="nut" href="{% url 'admin:tu_dong_nhap_nguoi_noi_tieng' %}?ten={{ nguoi.ten|urlencode }}">
+            Tự động nhập
+        </a>
+    {% endif %}
+
     {% if duoc_them %}
         <a class="nut"
            href="{% url 'admin:them_toc_cho_nguoi' nguoi.pk %}">

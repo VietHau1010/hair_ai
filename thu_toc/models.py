@@ -38,3 +38,40 @@ class AnhDaChup(models.Model):
 
     def __str__(self):
         return self.ten
+
+class GopY(models.Model):
+    class ChuDe(models.TextChoices):
+        LOI = "loi", "Báo lỗi"
+        GIAO_DIEN = "giao_dien", "Giao diện"
+        THU_TOC = "thu_toc", "Thử tóc"
+        CHUP_ANH = "chup_anh", "Chụp ảnh"
+        TAI_KHOAN = "tai_khoan", "Tài khoản"
+        KHAC = "khac", "Khác"
+
+    class HaiLong(models.IntegerChoices):
+        RAT_TE = 1, "Rất tệ"
+        TE = 2, "Tệ"
+        BINH_THUONG = 3, "Bình thường"
+        TOT = 4, "Tốt"
+        RAT_TOT = 5, "Rất tốt"
+
+    ma_gui = models.UUIDField(unique=True, editable=False)
+    chu_de = models.CharField(max_length=16, choices=ChuDe.choices)
+    noi_dung = models.TextField(max_length=2000)
+    hai_long = models.PositiveSmallIntegerField(choices=HaiLong.choices, blank=True, null=True)
+    email = models.EmailField(blank=True)
+    dien_thoai = models.CharField(max_length=25, blank=True)
+    trang = models.CharField(max_length=240, blank=True)
+    nguoi_gui = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="cac_gop_y",
+        blank=True,
+        null=True,
+    )
+    tao_luc = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-tao_luc", "-pk"]
+        verbose_name = "Góp ý"
+        verbose_name_plural = "Góp ý"

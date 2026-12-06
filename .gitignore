@@ -6,3 +6,14 @@ python311/
 pip_tam/
 __pycache__/
 *.pyc
+
+*.env
+*.sqlite3
+*.sqlite3-*
+/anh_ca_nhan/
+/private_photobooth_qr/
+/tep_tai_len/
+/anh_thu_tach/
+/static_trien_khai*/
+*.log
+*.bak

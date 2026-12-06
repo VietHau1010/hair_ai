@@ -1,0 +1,60 @@
+<style>
+    .doi-khung-dien-thoai { display: none; }
+    @media (orientation: landscape) {
+        html[data-hau-dien-thoai] main { padding-top: 12px; padding-bottom: 20px; }
+        html[data-hau-dien-thoai] .gioi-thieu-phong-thu { margin: 0 0 10px; padding: 0; }
+        html[data-hau-dien-thoai] .gioi-thieu-phong-thu h1 { font-size: clamp(20px, 4vw, 28px); margin: 0; }
+        html[data-hau-dien-thoai] .gioi-thieu-phong-thu > :is(svg, .mo-ta) { display: none; }
+        html[data-hau-dien-thoai] .bo-cuc { grid-template-columns: minmax(0, 3fr) minmax(190px, 2fr); gap: 10px; }
+        html[data-hau-dien-thoai] .doi-khung-dien-thoai { display: flex; gap: 6px; margin-bottom: 6px; }
+        html[data-hau-dien-thoai] .doi-khung-dien-thoai button { flex: 1; }
+        html[data-hau-dien-thoai] .doi-khung-dien-thoai button[aria-pressed="true"] { background: var(--xanh); color: white; }
+        html[data-hau-dien-thoai] .hai-khung { grid-template-columns: minmax(0, 1fr); }
+        html[data-hau-dien-thoai] .hai-khung[data-khung="thu"] #the-camera-goc,
+        html[data-hau-dien-thoai] .hai-khung[data-khung="goc"] #the-camera-thu { display: none; }
+        html[data-hau-dien-thoai] .dau-the { padding: 6px 10px; }
+        html[data-hau-dien-thoai] .vung-camera { aspect-ratio: auto; height: clamp(105px, 48dvh, 275px); }
+        html[data-hau-dien-thoai] .chan-camera { padding: 6px 10px; }
+        html[data-hau-dien-thoai] .cac-nut { gap: 5px; margin-top: 8px; }
+        html[data-hau-dien-thoai] :is(.cac-nut, .doi-khung-dien-thoai) .nut { min-height: 40px; padding: 5px 8px; font-size: 12px; }
+        html[data-hau-dien-thoai] :is(.thong-bao, .bang-chinh, #cot_tu_van) { padding: 9px; }
+        html[data-hau-dien-thoai] #cot_tu_van :is(h2, h3) { font-size: 16px; }
+        html[data-hau-dien-thoai] #cot_tu_van .goi-y { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 48dvh; overflow: auto; }
+        html[data-hau-dien-thoai] .hl-gop-y .hl-goi { position: static; margin: 8px 12px; }
+        html[data-hau-dien-thoai] #phong_chup_anh[open] {
+            width: 100%; height: 100dvh; border-radius: 0;
+            --ca-khung-vuong: clamp(110px, 44dvh, 260px);
+        }
+        html[data-hau-dien-thoai] #phong_chup_anh :is(.ca-nhan, .ca-mo-ta-dau, .ca-bieu-tuong) { display: none; }
+        html[data-hau-dien-thoai] #phong_chup_anh .ca-noi-dung {
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            grid-template-areas: "camera xem" "khay khay"; gap: 7px; padding: 7px;
+        }
+        html[data-hau-dien-thoai] #phong_chup_anh [aria-labelledby="ca_tieu_de_camera"] { grid-area: camera; }
+        html[data-hau-dien-thoai] #phong_chup_anh .ca-noi-dung > .ca-cot:nth-child(2) { grid-area: xem; }
+        html[data-hau-dien-thoai] #phong_chup_anh :is(#ca_khoi_khay, .ca-noi-dung > .ca-cot:first-child > #ca_chon_toc) { grid-area: khay; }
+        html[data-hau-dien-thoai] #phong_chup_anh .ca-hang-chup { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; }
+        html[data-hau-dien-thoai] #phong_chup_anh .ca-hang-chup .ca-nut { padding-inline: 6px; }
+        html[data-hau-dien-thoai] #phong_chup_anh #ca_khay { display: grid; grid-auto-flow: column;
+            grid-template-columns: none; grid-auto-columns: 112px; overflow-x: auto; }
+    }
+</style>
+<script>
+(() => {
+    if (!document.documentElement.hasAttribute("data-hau-dien-thoai")) return;
+    const camera = document.getElementById("hai-khung-camera");
+    const nut = [...document.querySelectorAll("#doi-khung-dien-thoai [data-khung]")];
+    const tuVan = document.getElementById("cot_tu_van");
+    function chon(khung) {
+        camera.dataset.khung = khung;
+        for (const n of nut) n.setAttribute("aria-pressed", String(n.dataset.khung === khung));
+    }
+    for (const n of nut) n.addEventListener("click", () => chon(n.dataset.khung));
+    let dangQuet = false;
+    new MutationObserver(() => {
+        const quet = tuVan.hasAttribute("data-dang-quet");
+        if (quet !== dangQuet) chon(quet ? "goc" : "thu");
+        dangQuet = quet;
+    }).observe(tuVan, {attributes: true, attributeFilter: ["data-dang-quet"]});
+})();
+</script>

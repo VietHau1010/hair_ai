@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .bieu_mau import BieuMauDangKy, BieuMauDangNhap
@@ -37,8 +38,15 @@ def dang_ky(request):
 
 
 def dang_nhap(request):
+    dich = "thu_toc:trang_chu"
+    tiep_tuc = request.GET.get("next", "")
+    tien_to = reverse("thu_toc:phong_thu_toc") + "?toc="
+    ma_toc = tiep_tuc.removeprefix(tien_to)
+    if tiep_tuc.startswith(tien_to) and 1 <= len(ma_toc) <= 18 and ma_toc.isascii() and ma_toc.isdecimal():
+        dich = tiep_tuc
+
     if request.user.is_authenticated:
-        return redirect("thu_toc:trang_chu")
+        return redirect(dich)
 
     bieu_mau = BieuMauDangNhap(
         request=request,
@@ -48,7 +56,7 @@ def dang_nhap(request):
     if request.method == "POST" and bieu_mau.is_valid():
         login(request, bieu_mau.get_user())
         messages.success(request, "Đăng nhập thành công.")
-        return redirect("thu_toc:trang_chu")
+        return redirect(dich)
 
     return render(request, "tai_khoan/bieu_mau_tai_khoan.html", {
         "bieu_mau": bieu_mau,

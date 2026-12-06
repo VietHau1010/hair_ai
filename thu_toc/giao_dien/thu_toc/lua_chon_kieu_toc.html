@@ -208,6 +208,11 @@
         Tóc người nổi tiếng không cần quét 5 tư thế.
     </p>
 
+    {% if toc_da_chon_tu_kham_pha %}
+        <div id="kc_toc_tu_kham_pha" class="goi-y" aria-label="Kiểu tóc đã chọn"></div>
+        {{ toc_da_chon_tu_kham_pha|json_script:"du_lieu_toc_tu_kham_pha" }}
+    {% endif %}
+
     <div id="kc_bang_hop" hidden>
         <div id="goi_y" class="goi-y"></div>
     </div>

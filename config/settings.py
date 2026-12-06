@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
+from django.core.management.utils import get_random_secret_key
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,7 +22,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-r*&p28&fw9-7x6w+aktheqwnxp=auv=z!yf&si*)&3@k-d@mph'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -143,6 +144,8 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv(BASE_DIR / "cau_hinh_bi_mat.env")
+
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or get_random_secret_key()
 
 DIA_CHI_COLAB = os.getenv("DIA_CHI_COLAB", "").strip().rstrip("/")
 KHOA_API_COLAB = os.getenv("KHOA_API_COLAB", "").strip()

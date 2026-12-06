@@ -1,0 +1,97 @@
+{% extends "thu_toc/quan_tri/khung_quan_tri.html" %}
+
+{% block noi_dung %}
+<style>
+    .gop-trang { max-width: 1120px; margin: 0 auto; }
+    .gop-dau { display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        padding: clamp(20px, 4vw, 40px); border: 1px solid #d8e4dc; border-radius: 20px;
+        background: linear-gradient(115deg, #fff, #e9f2ec); margin-bottom: 20px; }
+    .gop-dau h1 { margin: 0 0 8px; }
+    .gop-dau p { margin: 0; }
+    .gop-so { flex: none; padding: 8px 14px; border-radius: 999px; background: #fff;
+        border: 1px solid #d8e4dc; font-weight: 700; }
+    .gop-loc { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 16px; }
+    .gop-loc label { display: block; margin-bottom: 6px; }
+    .gop-loc select { width: min(240px, 69vw); }
+    .gop-hop-thu { display: grid; gap: 10px; }
+    .gop-hop-thu details.the { padding: 0; overflow: hidden; }
+    .gop-hop-thu summary { list-style: none; cursor: pointer; padding: 17px 20px; }
+    .gop-hop-thu summary::-webkit-details-marker { display: none; }
+    .gop-hop-thu summary:hover, .gop-hop-thu details[open] > summary { background: #f2f7f3; }
+    .gop-hop-thu summary:focus-visible { outline: 2px solid #285942; outline-offset: -3px; }
+    .gop-hang { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; }
+    .gop-nhan { display: inline-block; padding: 4px 10px; border-radius: 999px; color: #234a37; background: #e7f1e9; font-weight: 700; }
+    .gop-ngay { display: inline-flex; align-items: center; gap: 10px; color: var(--phu); font-size: .88rem; }
+    .gop-mo::before { content: "+"; font-size: 1.3rem; line-height: 1; }
+    details[open] .gop-mo::before { content: "−"; }
+    .gop-xem-truoc { display: block; margin-top: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    details[open] .gop-xem-truoc { display: none; }
+    .gop-chi-tiet { padding: 18px 20px 20px; border-top: 1px solid #e1eae3; }
+    .gop-noi-dung { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .gop-lien-he { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 17px 0 0; padding-top: 13px;
+        border-top: 1px solid #e1eae3; color: var(--phu); font-size: .9rem; }
+    .gop-lien-he div { min-width: 0; overflow-wrap: anywhere; }
+    .gop-lien-he dd { margin: 3px 0 0; color: var(--chu); }
+    .gop-trong { text-align: center; padding: 30px 16px; }
+    @media (max-width: 540px) {
+        .gop-dau { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .gop-chi-tiet, .gop-hop-thu summary { padding: 13px; }
+    }
+</style>
+<section class="gop-trang" aria-labelledby="gop-tieu-de">
+<header class="gop-dau">
+    <div>
+        <h1 id="gop-tieu-de">Hộp thư góp ý</h1>
+        <p class="phu">Phản hồi từ người dùng HAULONGHAIR</p>
+    </div>
+    <span class="gop-so">{{ trang.paginator.count }} góp ý{% if chu_de %} theo bộ lọc{% endif %}</span>
+</header>
+<form class="the gop-loc" method="get">
+    <div>
+        <label for="gop-chu-de">Chủ đề</label>
+        <select name="chu_de" id="gop-chu-de">
+        <option value="">Tất cả</option>
+        {% for ma, ten in cac_chu_de %}
+            <option value="{{ ma }}" {% if chu_de == ma %}selected{% endif %}>{{ ten }}</option>
+        {% endfor %}
+        </select>
+    </div>
+    <button class="nut" type="submit">Lọc góp ý</button>
+    {% if chu_de %}<a class="nut nut-phu" href="?">Xóa lọc</a>{% endif %}
+</form>
+<div class="gop-hop-thu">
+    {% for gop_y in trang %}
+        <details class="the">
+            <summary>
+                <span class="gop-hang">
+                    <span><span class="gop-nhan">{{ gop_y.get_chu_de_display }}</span>{% if gop_y.hai_long %} · {{ gop_y.get_hai_long_display }}{% endif %}</span>
+                    <span class="gop-ngay">
+                        <time datetime="{{ gop_y.tao_luc|date:'c' }}">{{ gop_y.tao_luc|date:"d/m/Y H:i" }}</time>
+                        <span class="gop-mo" aria-hidden="true"></span>
+                    </span>
+                </span>
+                <span class="gop-xem-truoc">{{ gop_y.noi_dung|truncatechars:150 }}</span>
+            </summary>
+            <div class="gop-chi-tiet">
+            <p class="gop-noi-dung">{{ gop_y.noi_dung }}</p>
+            <dl class="gop-lien-he">
+                <div><dt>Người gửi</dt><dd>{% if gop_y.nguoi_gui %}{{ gop_y.nguoi_gui.get_username }}{% else %}Khách{% endif %}</dd></div>
+                {% if gop_y.email %}<div><dt>Email</dt><dd>{{ gop_y.email }}</dd></div>{% endif %}
+                {% if gop_y.dien_thoai %}<div><dt>Điện thoại</dt><dd>{{ gop_y.dien_thoai }}</dd></div>{% endif %}
+                {% if gop_y.trang %}<div><dt>Trang gửi</dt><dd>{{ gop_y.trang }}</dd></div>{% endif %}
+            </dl>
+            </div>
+        </details>
+    {% empty %}
+        <p class="the gop-trong">Chưa có góp ý{% if chu_de %} ở chủ đề này{% endif %}.</p>
+    {% endfor %}
+</div>
+{% if trang.has_other_pages %}
+    <nav class="phan-trang" aria-label="Trang góp ý">
+        {% if trang.has_previous %}<a href="?chu_de={{ chu_de|urlencode }}&amp;trang={{ trang.previous_page_number }}">Trang trước</a>{% endif %}
+        <span>{{ trang.number }} / {{ trang.paginator.num_pages }}</span>
+        {% if trang.has_next %}<a href="?chu_de={{ chu_de|urlencode }}&amp;trang={{ trang.next_page_number }}">Trang sau</a>{% endif %}
+    </nav>
+{% endif %}
+</section>
+{% endblock %}

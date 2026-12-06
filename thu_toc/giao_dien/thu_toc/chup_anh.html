@@ -590,41 +590,134 @@
         text-underline-offset: 4px;
     }
 
-    /* Trạng thái mất tóc */
-
-    #phong_chup_anh #ca_bao_mat_toc {
-        margin: 24px;
-        padding: 36px 24px;
-        border: 1px solid #eadac0;
-        border-radius: 14px;
+    #phong_chup_anh #ca_bao_mat_toc:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-color: #eadac0;
         background: #fffaf0;
         color: #6e562c;
-        text-align: center;
     }
 
-    #phong_chup_anh .ca-icon-mat-toc {
+    #phong_chup_anh #ca_bao_mat_toc .ca-nut {
+        margin: 0;
+    }
+
+    #phong_chup_anh .ca-hang-toc:not([hidden]) {
         display: grid;
-        place-items: center;
-        width: 54px;
-        height: 54px;
-        margin: 0 auto 16px;
-        border: 1px solid #e8d9ba;
-        border-radius: 16px;
-        background: #fff1d5;
-        color: #967237;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        margin-top: 10px;
     }
 
-    #phong_chup_anh #ca_bao_mat_toc h3 {
-        margin: 0 0 10px;
-        font-size: 21px;
-        line-height: 1.5;
+    #phong_chup_anh #ca_chinh_toc {
+        grid-column: 2;
+        min-width: 0;
+        margin: 0;
+        padding: 8px 10px;
+        border: 1px solid var(--ca-vien);
+        border-radius: 8px;
+        color: var(--ca-xanh);
     }
 
-    #phong_chup_anh #ca_bao_mat_toc p {
-        max-width: 540px;
-        margin: 0 auto;
-        font-size: 14px;
-        line-height: 1.9;
+    #phong_chup_anh #ca_chinh_toc legend {
+        padding: 0 4px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    #phong_chup_anh #ca_doi_toc[hidden] + #ca_chinh_toc {
+        grid-column: 1 / -1;
+    }
+
+    #phong_chup_anh #ca_cac_thanh_toc {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+        gap: 6px 12px;
+        font-size: 12px;
+    }
+
+    #phong_chup_anh #ca_cac_thanh_toc input {
+        display: block;
+        width: 100%;
+        margin: 3px 0 0;
+        accent-color: var(--ca-xanh);
+    }
+
+    #phong_chup_anh #ca_nhom_toc:not([hidden]),
+    #phong_chup_anh #ca_trang_toc_nguoi:not([hidden]),
+    #phong_chup_anh .ca-hang-tim-toc {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    #phong_chup_anh #ca_nhom_toc button[aria-pressed="true"] {
+        background: #e8efe3;
+        border-color: var(--ca-xanh);
+    }
+
+    #phong_chup_anh #ca_tu_khoa_toc {
+        flex: 1 1 160px;
+        min-width: 0;
+        min-height: 40px;
+        padding: 6px 10px;
+        border: 1px solid var(--ca-vien);
+        border-radius: 8px;
+    }
+
+    #phong_chup_anh #ca_trang_toc_nguoi {
+        margin: 10px 0 0;
+    }
+
+    @media (max-width: 550px) {
+        #phong_chup_anh .ca-hang-toc:not([hidden]) {
+            grid-template-columns: 1fr;
+            justify-items: start;
+        }
+
+        #phong_chup_anh #ca_chinh_toc {
+            grid-column: 1;
+            width: 100%;
+        }
+    }
+
+    #phong_chup_anh #ca_chon_toc {
+        scroll-margin-top: 110px;
+    }
+
+    #phong_chup_anh #ca_danh_sach_toc {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        max-height: 340px;
+        overflow: auto;
+        padding: 3px;
+    }
+
+    #phong_chup_anh .ca-kieu-toc {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+        border: 1px solid var(--ca-vien);
+        border-radius: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    #phong_chup_anh .ca-kieu-toc img {
+        width: 100%;
+        height: 105px;
+        object-fit: contain;
+    }
+
+    #phong_chup_anh .ca-kieu-toc .ca-nut {
+        margin-top: auto;
     }
 
     /* Xem ảnh lớn */
@@ -776,10 +869,6 @@
             grid-template-columns: 1fr;
         }
 
-        #phong_chup_anh #ca_bao_mat_toc {
-            margin: 16px;
-            padding: 28px 18px;
-        }
     }
 </style>
 
@@ -828,35 +917,6 @@
             Thoát về phòng thử tóc
         </button>
     </header>
-
-    <div id="ca_bao_mat_toc"
-         class="ca-trang-thai"
-         role="alert"
-         hidden>
-
-        <span class="ca-icon-mat-toc" aria-hidden="true">
-            <svg width="27"
-                 height="27"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.7"
-                 stroke-linecap="round"
-                 stroke-linejoin="round">
-                <path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
-                <path d="M12 9v4M12 17h.01"/>
-            </svg>
-        </span>
-
-        <h3>Cần chọn lại kiểu tóc</h3>
-
-        <p>
-            Đã mất kiểu tóc đang thử.
-            Bấm <strong>“Thoát về phòng thử tóc”</strong>
-            để quét lại khuôn mặt và chọn kiểu tóc
-            trước khi tiếp tục.
-        </p>
-    </div>
 
     <div class="ca-noi-dung" id="ca_noi_dung">
         <!-- CỘT CAMERA VÀ KHAY ẢNH -->
@@ -940,16 +1000,42 @@
                         </button>
                     </div>
 
+                    <div id="ca_bao_mat_toc" class="ca-trang-thai" hidden>
+                        <span role="status">Bạn đã mất kiểu tóc đang thử.</span>
+                        <button type="button"
+                                id="ca_ghep_lai_toc"
+                                class="ca-nut ca-phu"
+                                aria-controls="ca_chon_toc"
+                                aria-expanded="false">
+                            Ghép lại tóc
+                        </button>
+                    </div>
+
                     <p class="ca-trang-thai"
                        id="ca_thong_bao"
                        role="status">
                         Chụp thêm đến khi ưng.
                         Các ảnh sẽ xuất hiện trong khay bên dưới.
                     </p>
+
+                    <div id="ca_hang_toc" class="ca-hang-toc" hidden>
+                        <button type="button"
+                                id="ca_doi_toc"
+                                class="ca-nut ca-phu"
+                                aria-controls="ca_chon_toc"
+                                aria-expanded="false"
+                                hidden>
+                            Đổi kiểu tóc khác
+                        </button>
+                        <fieldset id="ca_chinh_toc">
+                            <legend>Điều chỉnh tóc</legend>
+                            <div id="ca_cac_thanh_toc"></div>
+                        </fieldset>
+                    </div>
                 </div>
             </section>
 
-            <section class="ca-khoi"
+            <section id="ca_khoi_khay" class="ca-khoi"
                      aria-labelledby="ca_tieu_de_khay">
 
                 <div class="ca-dau-khoi">
@@ -980,6 +1066,48 @@
                 <div id="ca_khay"
                      class="ca-khay"
                      aria-label="Ảnh đã chụp"></div>
+            </section>
+
+            <section id="ca_chon_toc"
+                     class="ca-khoi"
+                     aria-labelledby="ca_tieu_de_chon_toc"
+                     hidden>
+                <div class="ca-dau-khoi">
+                    <div class="ca-ten-khoi">
+                        <h3 id="ca_tieu_de_chon_toc" tabindex="-1">Chọn kiểu tóc để thử</h3>
+                    </div>
+                    <button type="button" class="ca-nut ca-phu" id="ca_dong_chon_toc">
+                        Đóng
+                    </button>
+                </div>
+                <div class="ca-than-khoi">
+                    <div id="ca_nhom_toc" role="group" aria-label="Nhóm kiểu tóc" hidden>
+                        <button type="button" class="ca-nut ca-phu" data-nhom-toc="hop" aria-pressed="false">
+                            Hợp khuôn mặt
+                        </button>
+                        <button type="button" class="ca-nut ca-phu" data-nhom-toc="pha" aria-pressed="false">
+                            Phá cách
+                        </button>
+                        <button type="button" class="ca-nut ca-phu" data-nhom-toc="nguoi" aria-pressed="false">
+                            Tóc người nổi tiếng
+                        </button>
+                    </div>
+                    <form id="ca_tim_toc_nguoi" hidden>
+                        <label for="ca_tu_khoa_toc">Tìm tóc người nổi tiếng</label>
+                        <div class="ca-hang-tim-toc">
+                            <input type="search" id="ca_tu_khoa_toc" maxlength="100"
+                                   placeholder="Nhập tên người nổi tiếng" required>
+                            <button type="submit" class="ca-nut ca-phu">Tìm</button>
+                        </div>
+                    </form>
+                    <div id="ca_danh_sach_toc"></div>
+                    <p id="ca_trang_thai_toc" role="status" hidden></p>
+                    <nav id="ca_trang_toc_nguoi" aria-label="Trang kết quả tìm kiếm" hidden>
+                        <button id="ca_toc_nguoi_truoc" type="button" class="ca-nut ca-phu">Trước</button>
+                        <span id="ca_so_trang_toc_nguoi"></span>
+                        <button id="ca_toc_nguoi_sau" type="button" class="ca-nut ca-phu">Sau</button>
+                    </nav>
+                </div>
             </section>
         </section>
 
@@ -1189,9 +1317,8 @@
                         </div>
 
                         <p class="ca-goi-y">
-                            Chia sẻ trực tiếp tùy thiết bị.
-                            Nếu không hỗ trợ, tải ảnh rồi chọn ảnh
-                            trong ứng dụng. Bạn tự xác nhận đăng.
+                            Facebook và Instagram mở riêng và tải ảnh xuống.
+                            Chọn ảnh vừa tải rồi thêm #haulonghair khi đăng.
                         </p>
                     </div>
 

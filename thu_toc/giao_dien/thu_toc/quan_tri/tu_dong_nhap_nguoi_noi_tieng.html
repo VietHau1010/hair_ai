@@ -1,0 +1,423 @@
+{% extends "thu_toc/quan_tri/khung_quan_tri.html" %}
+
+{% block noi_dung %}
+<style>
+    .nhap-khung {
+        --nhap-tron: 14px;
+        --nhap-cach: clamp(18px, 3vw, 32px);
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .nhap-dau, .nhap-than, .nhap-chan { padding: var(--nhap-cach); }
+    .nhap-dau { background: var(--nhat); border-bottom: 1px solid var(--vien); }
+    .nhap-tieu-de { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+    .nhap-tieu-de h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.025em; line-height: 1.15; }
+    .nhap-tieu-de p, .nhap-chu-thich { margin: 7px 0 0; color: var(--phu); }
+    .nhap-tieu-de > a { flex: none; }
+    .nhap-truong { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 12px; }
+    .nhap-truong label { display: block; margin-bottom: 7px; font-size: .9rem; font-weight: 700; }
+    .nhap-truong textarea { display: block; width: 100%; min-height: 48px; height: 48px; max-height: 144px; resize: vertical; }
+    .nhap-truong select, .nhap-truong button { min-height: 48px; }
+    .nhap-truong button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+    .nhap-truong svg { width: 19px; height: 19px; flex: none; }
+    .nhap-chu-thich, .nhap-trang-thai { font-size: .875rem; }
+    .nhap-than { min-height: 184px; }
+    .nhap-trang-thai { margin: 0; color: var(--phu); }
+    .nhap-trang-thai:empty { display: none; }
+    .nhap-trong { display: grid; place-items: center; text-align: center; padding: 25px 10px; color: var(--phu); }
+    .nhap-trong-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--nhat); color: var(--xanh); }
+    .nhap-trong-icon svg { width: 24px; height: 24px; }
+    .nhap-trong p { margin: 9px 0 0; }
+    .nhap-nhom { margin-top: 20px; }
+    .nhap-nhom + .nhap-nhom { border-top: 1px solid var(--vien); padding-top: 20px; }
+    .nhap-nhom h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+    .nhap-nhom p { margin: 6px 0 0; color: var(--phu); }
+    .nhap-them-anh { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .nhap-them-anh p { font-size: .85rem; }
+    .nhap-ke-ngang { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(175px, 22vw, 245px); grid-template-rows: 1fr; gap: 12px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; padding: 4px 3px 12px; margin-top: 12px; }
+    .nhap-the-anh, .nhap-goi-y { display: flex; flex-direction: column; min-width: 0; min-height: 100%; border: 1px solid var(--vien); border-radius: var(--nhap-tron); background: var(--giay); overflow: hidden; }
+    .nhap-goi-y { text-align: left; padding: 13px; color: var(--chu); cursor: pointer; }
+    .nhap-goi-y:hover:not(:disabled), .nhap-the-anh:has(input:checked) { border-color: var(--xanh); box-shadow: 0 0 0 1px var(--xanh); }
+    .nhap-the-anh:has(input:checked) { background: var(--nhat); }
+    .nhap-anh-vung { display: block; position: relative; aspect-ratio: 4 / 3; background: var(--nhat); }
+    .nhap-anh-vung img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+    .nhap-anh-vung:has(img[hidden])::after { content: "Ảnh chưa tải được"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--phu); font-size: .875rem; }
+    .nhap-anh-chon { display: flex; align-items: start; gap: 8px; padding: 11px 12px 5px; cursor: pointer; overflow-wrap: anywhere; }
+    .nhap-anh-chon input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--xanh); }
+    .nhap-anh-nguon { display: block; padding: 0 12px 12px; margin-top: auto; color: var(--xanh); font-size: .8rem; overflow-wrap: anywhere; }
+    .nhap-chan { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-top: 1px solid var(--vien); }
+    .nhap-chan button { white-space: nowrap; }
+    .nhap-chan p { margin: 0; color: var(--phu); }
+    .nhap-bao-cao { margin: 10px 0 0; padding-left: 20px; font-size: .9rem; overflow-wrap: anywhere; }
+    .nhap-khung button:disabled { cursor: default; opacity: .6; }
+    .nhap-khung [hidden] { display: none !important; }
+
+    @media (max-width: 680px) {
+        .nhap-tieu-de { flex-wrap: wrap; }
+        .nhap-truong { grid-template-columns: minmax(0, 1fr) auto; }
+        .nhap-tu-khoa { grid-column: 1 / -1; }
+        .nhap-truong select { width: 100%; }
+        .nhap-ke-ngang { grid-auto-columns: min(190px, 68%); }
+        .nhap-chan { flex-wrap: wrap; }
+    }
+</style>
+
+<section class="the nhap-khung" aria-labelledby="nhap-tieu-de">
+    <header class="nhap-dau">
+        <div class="nhap-tieu-de">
+            <div>
+                <h1 id="nhap-tieu-de">Nhập ảnh người nổi tiếng</h1>
+                <p>Tìm trên Wikimedia Commons và Flickr qua Openverse. Kiểm tra đúng người và giấy phép trước khi nhập.</p>
+            </div>
+            <a class="nut nut-phu" href="{% url 'admin:nguoi_noi_tieng' %}">Về danh sách</a>
+        </div>
+
+        <form id="nhap-anh" method="post">
+            {% csrf_token %}
+            <div class="nhap-truong">
+                <div class="nhap-tu-khoa">
+                    <label for="ds-ten">Tên hoặc nghệ danh</label>
+                    <textarea id="ds-ten" rows="1" name="danh_sach" maxlength="755" required
+                              placeholder="Ví dụ Trấn Thành" aria-describedby="nhap-huong-dan">{{ ten }}</textarea>
+                </div>
+                <div>
+                    <label for="gioi-han">Số ảnh mỗi người</label>
+                    <select id="gioi-han" name="gioi_han">
+                        <option value="1">Tối đa 1 ảnh</option>
+                        <option value="2">Tối đa 2 ảnh</option>
+                        <option value="3">Tối đa 3 ảnh</option>
+                    </select>
+                </div>
+                <button class="nut" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="6.5"/>
+                        <path d="m16 16 4 4" stroke-linecap="round"/>
+                    </svg>
+                    Tìm ảnh để nhập
+                </button>
+            </div>
+            <p class="nhap-chu-thich" id="nhap-huong-dan">Có thể tìm tối đa 5 người mỗi lượt, mỗi tên một dòng.</p>
+        </form>
+    </header>
+
+    <div class="nhap-than">
+        <p id="nhap-tien-do" class="nhap-trang-thai" role="status"></p>
+        <div id="nhap-trong" class="nhap-trong">
+            <span class="nhap-trong-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                    <rect x="3" y="4" width="18" height="16" rx="3"/>
+                    <circle cx="9" cy="9" r="1.4"/>
+                    <path d="m4 17 4-4 3 3 4-5 5 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <p>Ảnh xem trước sẽ hiện ở đây.</p>
+        </div>
+        <div id="nhap-ket-qua"></div>
+        <noscript><p>Bật JavaScript để xem ảnh và chọn mẫu cần nhập.</p></noscript>
+    </div>
+
+    <footer class="nhap-chan">
+        <p id="nhap-da-chon" aria-live="polite">Chưa chọn ảnh</p>
+        <button class="nut" type="button" id="nhap-bat-dau" disabled>Bắt đầu nhập</button>
+    </footer>
+</section>
+
+<script>
+(() => {
+    const form = document.getElementById("nhap-anh");
+    const dsTen = document.getElementById("ds-ten");
+    const gioiHan = document.getElementById("gioi-han");
+    const nutTim = form.querySelector('button[type="submit"]');
+    const nutNhap = document.getElementById("nhap-bat-dau");
+    const tienDo = document.getElementById("nhap-tien-do");
+    const trangTrong = document.getElementById("nhap-trong");
+    const ketQua = document.getElementById("nhap-ket-qua");
+    const daChon = document.getElementById("nhap-da-chon");
+    const csrf = form.elements.csrfmiddlewaretoken.value;
+    const cacNhom = [];
+    let dangLam = false;
+    let soMau = 1;
+
+    function tao(tag, noiDung, lop) {
+        const phanTu = document.createElement(tag);
+        phanTu.textContent = noiDung;
+        if (lop) phanTu.className = lop;
+        return phanTu;
+    }
+
+    function capNhat() {
+        const tong = cacNhom.reduce((sum, nhom) => sum + nhom.chon.size, 0);
+        daChon.textContent = tong ? "Đã chọn " + tong + " ảnh" : "Chưa chọn ảnh";
+        nutNhap.disabled = dangLam || tong === 0;
+        nutTim.disabled = dangLam;
+        gioiHan.disabled = dangLam;
+        dsTen.disabled = dangLam;
+        for (const nhom of cacNhom) {
+            nhom.khoi.querySelectorAll("button").forEach(nut => { nut.disabled = dangLam; });
+            for (const [token, anh] of nhom.anh) {
+                anh.oChon.disabled = dangLam || !anh.daTai || anh.daNhap || (!nhom.chon.has(token) && nhom.chon.size >= soMau);
+            }
+        }
+    }
+
+    async function gui(nhom, buoc) {
+        const body = new URLSearchParams({
+            ten: nhom.tuKhoa, gioi_han: String(soMau), buoc, xac_nhan: nhom.xacNhan
+        });
+        if (buoc === "nhap") {
+            for (const token of nhom.chon) body.append("anh_chon", token);
+        }
+        const phanHoi = await fetch(form.action, {
+            method: "POST", headers: { "X-CSRFToken": csrf }, body
+        });
+        if (phanHoi.redirected || phanHoi.status === 401) {
+            return {loi: "Phiên đăng nhập đã hết hạn. Hãy tải lại trang và đăng nhập."};
+        }
+        if (!phanHoi.headers.get("content-type")?.includes("application/json")) {
+            if (phanHoi.status === 403) {
+                return {loi: "Máy chủ từ chối yêu cầu. Hãy tải lại trang quản trị rồi thử lại."};
+            }
+            return {loi: "Máy chủ trả về phản hồi không hợp lệ (HTTP " + phanHoi.status + ")."};
+        }
+        const duLieu = await phanHoi.json();
+        if (duLieu.loi) return duLieu;
+        const hopLe = buoc === "nhap"
+            ? Array.isArray(duLieu.mau) && Array.isArray(duLieu.bo_qua)
+            : Array.isArray(duLieu.anh) || Array.isArray(duLieu.goi_y);
+        return hopLe ? duLieu : {loi: "Phản hồi thiếu dữ liệu. Hãy thử lại từ bước Tìm ảnh."};
+    }
+
+    function hienGoiY(nhom, danhSach) {
+        nhom.khoi.append(tao("p", "Có phải người bạn cần tìm không?"));
+        const hang = tao("div", "", "nhap-ke-ngang");
+        for (const muc of danhSach) {
+            const nut = tao("button", "", "nhap-goi-y");
+            nut.type = "button";
+            nut.append(tao("strong", muc.ten));
+            if (muc.mo_ta) nut.append(tao("p", muc.mo_ta));
+            nut.addEventListener("click", async () => {
+                nhom.xacNhan = muc.xac_nhan;
+                dangLam = true;
+                capNhat();
+                try {
+                    await tim(nhom);
+                } finally {
+                    dangLam = false;
+                    tienDo.textContent = "";
+                    capNhat();
+                }
+            });
+            hang.append(nut);
+        }
+        nhom.khoi.append(hang);
+    }
+
+    function hienLienKetTimThem(nhom) {
+        const timThem = tao("p", "Tìm thêm: ");
+        const ten = encodeURIComponent(nhom.tuKhoa);
+        for (const [nhan, url] of [
+            ["Facebook", "https://www.facebook.com/search/top?q=" + ten]
+        ]) {
+            const link = tao("a", nhan);
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            timThem.append(link, "  ");
+        }
+        nhom.khoi.append(timThem);
+    }
+
+    function hienAnh(nhom, danhSach) {
+        if (!danhSach.length) {
+            nhom.khoi.append(tao("p", "Chưa tìm thấy ảnh đủ điều kiện từ các nguồn đã nối."));
+            return;
+        }
+
+        const hang = tao("div", "", "nhap-ke-ngang");
+        hang.tabIndex = 0;
+        hang.setAttribute("aria-label", "Ảnh của " + nhom.ten);
+        function themTheAnh(muc) {
+            const the = tao("article", "", "nhap-the-anh");
+            const vung = tao("a", "", "nhap-anh-vung");
+            vung.href = muc.trang;
+            vung.target = "_blank";
+            vung.rel = "noopener noreferrer";
+            vung.setAttribute("aria-label", "Mở ảnh nguồn " + muc.ten);
+            const anh = document.createElement("img");
+            anh.alt = muc.ten;
+            anh.loading = "lazy";
+            anh.referrerPolicy = "no-referrer";
+            vung.append(anh);
+            const nhan = tao("label", "", "nhap-anh-chon");
+            const vanBan = tao("span", muc.da_nhap ? "Ảnh đã có trong danh mục" : muc.ten);
+            const oChon = document.createElement("input");
+            oChon.type = "checkbox";
+            oChon.disabled = true;
+            oChon.addEventListener("change", () => {
+                if (oChon.checked) nhom.chon.add(muc.chon);
+                else nhom.chon.delete(muc.chon);
+                capNhat();
+            });
+            const trangThai = { oChon, vanBan, muc, daNhap: false, daTai: false };
+            if (muc.chon) nhom.anh.set(muc.chon, trangThai);
+            anh.addEventListener("load", () => {
+                trangThai.daTai = true;
+                capNhat();
+            });
+            anh.addEventListener("error", () => { anh.hidden = true; });
+            anh.src = muc.anh_xem;
+            nhan.append(oChon, vanBan);
+            const nguon = tao("a", muc.tac_gia + " · " + muc.giay_phep, "nhap-anh-nguon");
+            nguon.href = muc.trang;
+            nguon.target = "_blank";
+            nguon.rel = "noopener noreferrer";
+            if (muc.doi_chieu_ten) {
+                nguon.textContent += " · Khớp theo tên";
+            }
+            the.append(vung, nhan, nguon);
+            hang.append(the);
+        }
+        const dieuHuong = tao("div", "", "nhap-them-anh");
+        const dem = tao("p", "");
+        const xemThem = tao("button", "Xem thêm ảnh", "nut nut-phu");
+        xemThem.type = "button";
+        dieuHuong.append(dem, xemThem);
+        nhom.khoi.append(hang, dieuHuong);
+
+        let daHien = 0;
+        function hienLuot(tiepTuc) {
+            const dau = daHien;
+            for (const muc of danhSach.slice(dau, dau + 8)) themTheAnh(muc);
+            daHien = hang.childElementCount;
+            dem.textContent = "Đang hiện " + daHien + " / " + danhSach.length + " ảnh";
+            xemThem.hidden = daHien >= danhSach.length;
+            capNhat();
+            if (tiepTuc) hang.children[dau]?.querySelector("a")?.focus();
+        }
+
+        xemThem.addEventListener("click", () => hienLuot(true));
+        hienLuot(false);
+    }
+
+    async function tim(nhom) {
+        const tieuDe = tao("h2", nhom.tuKhoa);
+        nhom.khoi.replaceChildren(tieuDe);
+        hienLienKetTimThem(nhom);
+        nhom.chon.clear();
+        nhom.anh.clear();
+        tienDo.textContent = "Đang tìm “" + nhom.tuKhoa + "”…";
+        try {
+            const duLieu = await gui(nhom, "tim");
+            if (duLieu.goi_y?.length) {
+                hienGoiY(nhom, duLieu.goi_y);
+            } else if (duLieu.loi) {
+                nhom.khoi.append(tao("p", duLieu.loi));
+            } else {
+                nhom.ten = duLieu.ten;
+                tieuDe.textContent = nhom.ten;
+                hienAnh(nhom, duLieu.anh);
+            }
+            return !duLieu.nguon_qua_gioi_han;
+        } catch {
+            nhom.khoi.append(tao("p", "Chưa nhận được kết quả. Bạn có thể bấm Tìm ảnh để thử lại."));
+            return true;
+        }
+    }
+
+    function baoCao(nhom, duLieu) {
+        nhom.khoi.querySelector(".nhap-bao-cao")?.remove();
+        const bao = tao("ul", "", "nhap-bao-cao");
+        if (duLieu.loi) {
+            bao.append(tao("li", duLieu.loi));
+        } else {
+            for (const mau of duLieu.mau) {
+                bao.append(tao("li", "Đã lưu " + mau.ten));
+                for (const [token, anh] of nhom.anh) {
+                    if (anh.muc.trang !== mau.nguon) continue;
+                    anh.daNhap = true;
+                    anh.oChon.checked = false;
+                    nhom.chon.delete(token);
+                    anh.vanBan.textContent = "Đã nhập mẫu";
+                }
+            }
+            for (const anh of duLieu.bo_qua) {
+                bao.append(tao("li", anh.anh ? anh.anh + " — " + anh.ly_do : anh.ly_do));
+            }
+        }
+        nhom.khoi.append(bao);
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (dangLam) return;
+        const ds = [...new Set(dsTen.value.split(/\r?\n/).map(t => t.trim()).filter(Boolean))];
+        if (!ds.length || ds.length > 5 || ds.some(t => t.length > 150)) {
+            tienDo.textContent = "Nhập từ 1 đến 5 tên, mỗi tên tối đa 150 ký tự.";
+            return;
+        }
+        dangLam = true;
+        soMau = Number(gioiHan.value);
+        cacNhom.length = 0;
+        ketQua.replaceChildren();
+        trangTrong.hidden = true;
+        capNhat();
+        try {
+            for (const ten of ds) {
+                const khoi = tao("section", "", "nhap-nhom");
+                const nhom = {tuKhoa: ten, ten, khoi, xacNhan: "", chon: new Set(), anh: new Map()};
+                cacNhom.push(nhom);
+                ketQua.append(khoi);
+                if (!await tim(nhom)) break;
+            }
+        } finally {
+            dangLam = false;
+            tienDo.textContent = "";
+            capNhat();
+        }
+    });
+
+    gioiHan.addEventListener("change", () => {
+        soMau = Number(gioiHan.value);
+        for (const nhom of cacNhom) {
+            for (const token of [...nhom.chon].slice(soMau)) {
+                nhom.chon.delete(token);
+                nhom.anh.get(token).oChon.checked = false;
+            }
+        }
+        capNhat();
+    });
+
+    nutNhap.addEventListener("click", async () => {
+        if (dangLam || !cacNhom.some(nhom => nhom.chon.size)) return;
+        dangLam = true;
+        capNhat();
+        let tongDaLuu = 0;
+        let coLoi = false;
+        try {
+            for (const nhom of cacNhom.filter(muc => muc.chon.size)) {
+                tienDo.textContent = "Đang tách tóc và lưu ảnh của " + nhom.ten + "…";
+                try {
+                    const duLieu = await gui(nhom, "nhap");
+                    baoCao(nhom, duLieu);
+                    tongDaLuu += duLieu.mau?.length || 0;
+                    coLoi ||= Boolean(duLieu.loi);
+                    if (duLieu.nguon_qua_gioi_han) {
+                        tienDo.textContent = "Đã dừng nhập vì Wikimedia đang giới hạn truy cập.";
+                        return;
+                    }
+                } catch {
+                    coLoi = true;
+                    baoCao(nhom, {loi: "Mất kết nối khi nhập. Hãy tìm lại để xem ảnh đã được lưu hay chưa."});
+                }
+            }
+            tienDo.textContent = "Đã lưu " + tongDaLuu + " mẫu." +
+                (coLoi ? " Xem lỗi ở từng hồ sơ bên dưới." : "");
+        } finally {
+            dangLam = false;
+            capNhat();
+        }
+    });
+})();
+</script>
+{% endblock %}

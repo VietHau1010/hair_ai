@@ -1,0 +1,65 @@
+<style>
+    html:has(#huong-dan-xoay-may[open]) { overflow: hidden; }
+    #huong-dan-xoay-may:not([open]) { display: none; }
+    #huong-dan-xoay-may[open] {
+        position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+        margin: 0; border: 0; border-radius: 0; padding: 24px; box-sizing: border-box;
+        display: grid; place-items: center; text-align: center; overflow: auto;
+        color: #204936; background: #f3f6ef; font-family: Arial, sans-serif;
+    }
+    #huong-dan-xoay-may svg { display: block; width: min(164px, 54vw); margin: 0 auto 24px; }
+    #huong-dan-xoay-may h2 { max-width: 24ch; margin: 0 auto; font-size: clamp(22px, 6vw, 30px); line-height: 1.3; }
+    #huong-dan-xoay-may .xoay-dien-thoai { transform-origin: 80px 80px; animation: xoay-dien-thoai 2.8s ease-in-out infinite; }
+    #huong-dan-xoay-may .xoay-mui-ten { transform-origin: 80px 80px; animation: xoay-mui-ten 2.8s ease-in-out infinite; }
+    @keyframes xoay-dien-thoai { 0%, 15% { transform: rotate(0); } 48%, 82%, 100% { transform: rotate(90deg); } }
+    @keyframes xoay-mui-ten { 0%, 15% { transform: rotate(0); } 48%, 82%, 100% { transform: rotate(35deg); } }
+    @media (prefers-reduced-motion: reduce) {
+        #huong-dan-xoay-may .xoay-dien-thoai, #huong-dan-xoay-may .xoay-mui-ten { animation: none; }
+        #huong-dan-xoay-may .xoay-dien-thoai { transform: rotate(90deg); }
+    }
+</style>
+<dialog id="huong-dan-xoay-may" aria-labelledby="tieu-de-xoay-may">
+    <div tabindex="-1" autofocus>
+        <svg viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <circle cx="80" cy="80" r="76" fill="#e4ede0"/>
+            <g class="xoay-dien-thoai" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                <rect x="61" y="47" width="38" height="66" rx="8" fill="#fff"/>
+                <path d="M75 54h10m-9 51h8"/>
+            </g>
+            <g class="xoay-mui-ten" stroke="#52785d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M37 82a43 43 0 0 1 61-39"/>
+                <path d="m89 43 9 1-2-9"/>
+            </g>
+        </svg>
+        <h2 id="tieu-de-xoay-may">Hãy xoay ngang điện thoại để sử dụng trang web</h2>
+    </div>
+</dialog>
+<script>
+(() => {
+    const ua = navigator.userAgent;
+    const laDienThoai = /iPhone|iPod|Windows Phone|Android.*Mobile/i.test(ua)
+        || navigator.userAgentData?.mobile === true;
+    if (!laDienThoai) return;
+    document.documentElement.dataset.hauDienThoai = "";
+
+    const thongBao = document.getElementById("huong-dan-xoay-may");
+    const chieuDoc = window.matchMedia("(orientation: portrait)");
+    const huong = screen.orientation;
+
+    function capNhat() {
+        const dangDoc = huong?.type ? huong.type.startsWith("portrait")
+            : typeof window.orientation === "number" ? window.orientation % 180 === 0
+            : chieuDoc.matches;
+
+        if (dangDoc && !thongBao.open) thongBao.showModal();
+        if (!dangDoc && thongBao.open) thongBao.close();
+    }
+
+    thongBao.addEventListener("cancel", e => e.preventDefault());
+    chieuDoc.addEventListener?.("change", capNhat);
+    huong?.addEventListener("change", capNhat);
+    window.addEventListener("orientationchange", capNhat);
+    window.addEventListener("pageshow", capNhat);
+    capNhat();
+})();
+</script>

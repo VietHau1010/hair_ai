@@ -28,9 +28,22 @@ def trang_chu(request):
 
 @login_required(login_url="tai_khoan:dang_nhap")
 def phong_thu_toc(request):
+    toc_da_chon = None
+    ma = request.GET.get("toc", "")
+    if 1 <= len(ma) <= 18 and ma.isascii() and ma.isdecimal():
+        toc = (
+            toc_duoc_hien_thi()
+            .filter(pk=int(ma), nguoi_noi_tieng__isnull=True)
+            .exclude(anh_thu_toc="")
+            .first()
+        )
+        if toc:
+            toc_da_chon = du_lieu_toc(toc)
+
     return render(
         request,
         "thu_toc/phong_thu_toc.html",
+        {"toc_da_chon_tu_kham_pha": toc_da_chon},
     )
 
 

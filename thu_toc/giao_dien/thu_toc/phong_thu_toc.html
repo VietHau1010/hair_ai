@@ -38,33 +38,304 @@
             outline-offset: 4px;
         }
 
-        header {
+        .dau-trang {
+            --giay: #fffef9;
+            --chu: #202b24;
+            --phu: #626b62;
+            --xanh: #244d39;
+            --xanh-dam: #173626;
+            --nhat: #e9eee2;
+            --vien: #dde2d6;
+            --do: #9a3c32;
+            font: 17px/1.65 Arial, "Segoe UI", "Noto Sans", sans-serif;
+            color: var(--chu);
+            position: relative;
+            z-index: 30;
             background: var(--giay);
             border-bottom: 1px solid var(--vien);
         }
 
-        .thanh {
-            max-width: 1320px;
-            margin: auto;
-            padding: 23px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
+        .dau-trang .khung {
+            width: min(1280px, calc(100% - 64px));
+            margin-inline: auto;
         }
 
-        .thuong-hieu {
+        .dau-trang .thanh {
+            min-height: 94px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .dau-trang .thuong-hieu {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .dau-trang .bieu-tuong {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--xanh);
+            color: white;
+            font: italic 28px Georgia, serif;
+        }
+
+        .dau-trang .ten-thuong-hieu {
+            font-size: 19px;
             font-weight: 800;
-            font-size: 21px;
+            letter-spacing: .8px;
+        }
+
+        .dau-trang .nhan-vai-tro {
+            display: block;
+            color: var(--phu);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            line-height: 1.6;
+            text-transform: uppercase;
+        }
+
+        .dau-trang .dieu-huong {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dau-trang .lien-ket {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 13px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .dau-trang .lien-ket:hover,
+        .dau-trang .lien-ket[aria-current=page] {
+            background: var(--nhat);
             color: var(--xanh);
         }
 
-        nav {
+        .dau-trang .nut {
+            min-height: 54px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 14px 23px;
+            border: 1px solid var(--xanh);
+            border-radius: 11px;
+            color: white;
+            background: var(--xanh);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.45;
+            transition: background .18s, transform .18s;
+        }
+
+        .dau-trang .nut:hover {
+            background: var(--xanh-dam);
+            transform: translateY(-2px);
+        }
+
+        .dau-trang .nut-phu {
+            background: transparent;
+            color: var(--xanh);
+            border-color: #c5cebd;
+        }
+
+        .dau-trang .nut-phu:hover { background: var(--nhat); }
+
+        .dau-trang .nut-nho {
+            min-height: 46px;
+            padding: 10px 18px;
+            font-size: 15px;
+        }
+
+        .dau-trang .nut-menu {
+            display: none;
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--vien);
+            border-radius: 10px;
+            background: white;
+            color: var(--xanh);
+        }
+
+        .dau-trang .nut-menu svg {
+            width: 23px;
+            height: 23px;
+            vertical-align: middle;
+        }
+
+        .dau-trang .tai-khoan {
+            position: relative;
+            margin-left: 8px;
+        }
+
+        .dau-trang .tai-khoan summary {
+            min-height: 46px;
             display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 11px;
+            background: white;
+            border: 1px solid var(--vien);
+            border-radius: 10px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .dau-trang .tai-khoan summary:focus-visible {
+            outline: 3px solid #b88927;
+            outline-offset: 4px;
+        }
+
+        .dau-trang .tai-khoan summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .dau-trang .avatar {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            color: var(--xanh);
+            background: var(--nhat);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .dau-trang .ten-nguoi-dung {
+            max-width: 115px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
             font-size: 14px;
+        }
+
+        .dau-trang .menu-tai-khoan {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            z-index: 40;
+            width: 270px;
+            padding: 9px;
+            border: 1px solid var(--vien);
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 18px 50px #20302418;
+        }
+
+        .dau-trang .menu-nhan {
+            margin: 0 0 6px;
+            padding: 11px 12px 13px;
+            color: var(--phu);
+            font-size: 13px;
+            border-bottom: 1px solid var(--vien);
+        }
+
+        .dau-trang .menu-tai-khoan a,
+        .dau-trang .nut-dang-xuat {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            text-align: left;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            font-size: 15px;
+            color: var(--chu);
+        }
+
+        .dau-trang .menu-tai-khoan a:hover,
+        .dau-trang .nut-dang-xuat:hover {
+            background: #f0f4eb;
+        }
+
+        .dau-trang .menu-tai-khoan form {
+            margin: 6px 0 0;
+            padding-top: 6px;
+            border-top: 1px solid var(--vien);
+        }
+
+        .dau-trang .nut-dang-xuat { color: var(--do); }
+
+        @media (min-width: 1001px) {
+            .dau-trang .dieu-huong { display: flex !important; }
+        }
+
+        @media (max-width: 1100px) {
+            .dau-trang .khung { width: calc(100% - 44px); }
+
+            .dau-trang .lien-ket {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .dau-trang .thanh {
+                flex-wrap: wrap;
+                gap: 0;
+                min-height: 82px;
+                padding: 17px 0;
+            }
+
+            .dau-trang .nut-menu { display: block; }
+
+            .dau-trang .dieu-huong {
+                width: 100%;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding-top: 17px;
+                margin-top: 16px;
+                border-top: 1px solid var(--vien);
+            }
+
+            .dau-trang .tai-khoan { margin-left: auto; }
+        }
+
+        @media (max-width: 480px) {
+            .dau-trang .khung { width: calc(100% - 32px); }
+
+            .dau-trang .ten-thuong-hieu {
+                font-size: 16px;
+                letter-spacing: .4px;
+            }
+
+            .dau-trang .nhan-vai-tro { font-size: 10px; }
+
+            .dau-trang .bieu-tuong {
+                width: 38px;
+                height: 38px;
+            }
+
+            .dau-trang .dieu-huong { position: relative; }
+
+            .dau-trang .tai-khoan {
+                margin-left: 0;
+                position: static;
+            }
+
+            .dau-trang .menu-tai-khoan {
+                right: 0;
+                left: auto;
+                width: min(270px, 100%);
+            }
+
+            .dau-trang .dieu-huong .lien-ket { font-size: 15px; }
         }
 
         main {
@@ -86,6 +357,78 @@
             color: var(--phu);
             max-width: 900px;
             margin: 0 0 26px;
+        }
+
+        .gioi-thieu-phong-thu {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            margin-bottom: 26px;
+        }
+
+        .gioi-thieu-phong-thu .mo-ta { margin-bottom: 0; }
+
+        .phong-thu-minh-hoa {
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            right: clamp(0px, 3vw, 44px);
+            width: clamp(144px, 17vw, 210px);
+            height: auto;
+            opacity: .32;
+            pointer-events: none;
+            transform: translateY(-45%);
+            mask-image: linear-gradient(to left, #000 25%, transparent);
+        }
+
+        @media (min-width: 1051px) {
+            .gioi-thieu-phong-thu {
+                padding: 10px clamp(160px, 21vw, 275px) 10px 0;
+            }
+        }
+
+        @media (max-width: 1050px) {
+            .phong-thu-minh-hoa { opacity: .12; }
+        }
+
+        .hai-khung:has(#vung_goc > .cho[hidden]) .the-thu-toc {
+            border-color: color-mix(in srgb, var(--xanh) 45%, var(--vien));
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .the-thu-toc { transition: border-color .35s ease; }
+
+            .hai-khung:has(#vung_goc > .cho[hidden]) .the-thu-toc {
+                animation: nhan-khung-thu-toc .85s ease-out;
+            }
+
+            main:has(#bang_chinh_toc:not([hidden])) #ten_toc_dang_thu,
+            #ket_qua:not([hidden]),
+            #kc_bang_hop:not([hidden]),
+            #kc_bang_pha:not([hidden]),
+            #kc_nguoi:not([hidden]) {
+                animation: hien-noi-dung-phong-thu .24s ease-out both;
+            }
+        }
+
+        @media (min-width: 1051px) and (prefers-reduced-motion: no-preference) {
+            .phong-thu-minh-hoa {
+                animation: chuyen-minh-hoa-phong-thu 4.8s ease-in-out;
+            }
+        }
+
+        @keyframes chuyen-minh-hoa-phong-thu {
+            0%, 100% { transform: translateY(-45%); }
+            50% { transform: translate(-14px, -49%); }
+        }
+
+        @keyframes nhan-khung-thu-toc {
+            35% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--xanh) 42%, transparent); }
+        }
+
+        @keyframes hien-noi-dung-phong-thu {
+            from { opacity: .55; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .bo-cuc {
@@ -415,8 +758,6 @@
 
         @media (max-width: 650px) {
             main { padding: 26px 16px; }
-            .thanh { padding: 20px 16px; }
-            nav { gap: 14px; font-size: 12px; }
             .hai-khung { grid-template-columns: 1fr; }
             .cac-buoc, .xac-suat { grid-template-columns: 1fr 1fr; }
             .dau-the { padding: 13px; }
@@ -424,7 +765,7 @@
         }
 
         /* Chỉ bố cục: dùng chung một cột cho hướng dẫn và chọn tóc. */
-        main, .thanh { max-width: 1440px; }
+        main { max-width: 1440px; }
         .bo-cuc { grid-template-columns: minmax(0, 1fr) 360px; }
         .cot-tu-van { position: sticky; top: 18px; padding: 22px; }
         .bang-huong-dan-quet > p { color: var(--phu); font-size: 13px; }
@@ -516,39 +857,285 @@
             .cot-tu-van .thanh-chinh { grid-template-columns: 1fr; }
         }
 
+        #cot_tu_van[data-dang-quet] #kc_chon,
+        #cot_tu_van:not([data-dang-quet]) #chi_dan {
+            display: none;
+        }
+
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) {
+            margin: 0 0 16px;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) #kc_tieu_de,
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) [data-goi-y-ban-dau] {
+            display: none;
+        }
+
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) #kc_tim {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
+
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) #kc_tim > :has(#kc_tu_khoa),
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) #kc_tu_khoa {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) #kc_tu_khoa {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            font-size: 13px;
+        }
+
+        #cot_tu_van #kc_chon:not([data-quet-thanh-cong="true"]) #kc_tim button {
+            flex: 0 0 auto;
+            width: auto;
+            min-height: 40px;
+            padding: 8px 12px;
+            white-space: nowrap;
+        }
+
         #bang_chinh_toc { margin: 0; }
     </style>
 </head>
 
 <body>
-<header>
-    <div class="thanh">
-        <a class="thuong-hieu" href="{% url 'thu_toc:trang_chu' %}">
-            HAULONGHAIR
+<header class="dau-trang">
+    <div class="khung thanh">
+        <a class="thuong-hieu"
+           href="{% url 'thu_toc:trang_chu' %}"
+           aria-label="HAULONGHAIR — Trang chủ">
+
+            <span class="bieu-tuong" aria-hidden="true">h</span>
+
+            <span>
+                <span class="ten-thuong-hieu">HAULONGHAIR</span>
+
+                {% if user.is_authenticated and user.is_staff or user.is_authenticated and user.is_superuser %}
+                    <span class="nhan-vai-tro">
+                        Không gian quản trị
+                    </span>
+                {% else %}
+                    <span class="nhan-vai-tro">
+                        Tìm phong cách của bạn
+                    </span>
+                {% endif %}
+            </span>
         </a>
 
-        <nav aria-label="Điều hướng">
-            <a href="{% url 'thu_toc:trang_chu' %}">Trang chủ</a>
-            <a href="{% url 'kieu_toc:danh_sach' %}">Khám phá kiểu tóc</a>
-            <a href="{% url 'tai_khoan:thong_tin' %}">Tài khoản của tôi</a>
+        <button class="nut-menu"
+                id="nut_menu"
+                type="button"
+                aria-controls="dieu_huong"
+                aria-expanded="true"
+                aria-label="Đóng hoặc mở menu">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+
+        <nav class="dieu-huong"
+             id="dieu_huong"
+             aria-label="Điều hướng chính">
+            <a class="lien-ket"
+               href="{% url 'thu_toc:trang_chu' %}">
+                Trang chủ
+            </a>
+
+            <a class="lien-ket"
+               href="{% url 'kieu_toc:danh_sach' %}">
+                Khám phá kiểu tóc
+            </a>
+
+            <a class="lien-ket"
+               href="{% url 'thu_toc:trang_chu' %}#thu-toc-nguoi-noi-tieng">
+                Thử tóc người nổi tiếng
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="lien-ket" href="{% url 'thu_toc:trang_chu' %}#anh_cua_toi">
+                    Ảnh của tôi
+                </a>
+            {% endif %}
+
+            <a class="lien-ket"
+               href="{% url 'thu_toc:phong_thu_toc' %}"
+               aria-current="page">
+                Phòng thử tóc
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="lien-ket"
+                   href="{% url 'kieu_toc:yeu_thich' %}">
+                    Tóc yêu thích
+                </a>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+
+                <details class="tai-khoan">
+                    <summary>
+                        <span class="avatar" aria-hidden="true">
+                            {{ user.username|slice:':1' }}
+                        </span>
+
+                        <span class="ten-nguoi-dung">
+                            {{ user.username }}
+                        </span>
+
+                        <span aria-hidden="true">⌄</span>
+                    </summary>
+
+                    <div class="menu-tai-khoan">
+                        <p class="menu-nhan">
+                            {% if user.is_staff or user.is_superuser %}
+                                Tài khoản quản trị
+                            {% else %}
+                                Không gian của bạn
+                            {% endif %}
+                        </p>
+
+                        <a href="{% url 'tai_khoan:thong_tin' %}">
+                            Thông tin tài khoản
+                        </a>
+
+                        {% if user.is_staff or user.is_superuser %}
+
+                            <a href="{% url 'admin:index' %}">
+                                Mở Django Admin
+                            </a>
+
+                            <a href="{% url 'kieu_toc:danh_sach' %}">
+                                Xem danh mục dành cho khách
+                            </a>
+
+                        {% else %}
+
+                            <a href="{% url 'kieu_toc:yeu_thich' %}">
+                                Kiểu tóc đã lưu
+                            </a>
+
+                            <a href="{% url 'thu_toc:phong_thu_toc' %}">
+                                Bắt đầu thử tóc
+                            </a>
+
+                        {% endif %}
+
+                        <form method="post"
+                              action="{% url 'tai_khoan:dang_xuat' %}">
+                            {% csrf_token %}
+
+                            <button class="nut-dang-xuat"
+                                    type="submit">
+                                Đăng xuất
+                            </button>
+                        </form>
+                    </div>
+                </details>
+
+            {% else %}
+
+                <a class="lien-ket"
+                   href="{% url 'tai_khoan:dang_nhap' %}">
+                    Đăng nhập
+                </a>
+
+                <a class="nut nut-nho"
+                   href="{% url 'tai_khoan:dang_ky' %}">
+                    Tạo tài khoản
+                </a>
+
+            {% endif %}
         </nav>
     </div>
 </header>
 
 <main>
+    <div class="gioi-thieu-phong-thu">
+        <svg class="phong-thu-minh-hoa" focusable="false"
+             viewBox="0 0 280 280"
+             fill="none"
+             aria-hidden="true">
+
+            <path d="M47 248V103C47 51 89 16 140 16C191 16 233 51 233 103V248"
+                  fill="#F7F6F0"
+                  stroke="#A5B198"
+                  stroke-width="2"/>
+
+            <path d="M59 246V104C59 60 95 29 140 29C185 29 221 60 221 104V246"
+                  stroke="#D1D8C7"/>
+
+            <path d="M76 244C79 206 101 188 140 188C179 188 201 206 204 244"
+                  fill="#C7D2BA"/>
+
+            <path d="M124 167V192C130 204 150 204 156 192V167"
+                  fill="#DBBA93"/>
+
+            <path d="M100 104C100 77 117 65 140 65C163 65 181 83 181 108V131C181 157 165 179 140 182C115 179 100 157 100 131Z"
+                  fill="#E9CCAB"/>
+
+            <path d="M94 118C84 97 92 70 113 59C135 46 170 52 183 72C192 85 191 107 181 123L176 98C157 102 133 87 126 78C121 94 110 103 101 107L101 128Z"
+                  fill="#244D39"/>
+
+            <path d="M113 127H120M157 127H164"
+                  stroke="#65533D"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+            <path d="M140 133L136 145H142"
+                  stroke="#BE9570"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <path d="M130 157C136 161 144 161 151 157"
+                  stroke="#A57757"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <path d="M41 250H239"
+                  stroke="#A5B198"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <circle cx="222"
+                    cy="58"
+                    r="15"
+                    fill="#EBD397"/>
+
+            <path d="M222 49V67M213 58H231"
+                  stroke="#8E7539"
+                  stroke-width="1.5"/>
+        </svg>
+
     <h1>Một góc nhìn mới cho bạn</h1>
 
     <p class="mo-ta">
-        Bật camera để quét khuôn mặt và thử kiểu tóc mới.
-        Tóc người nổi tiếng dùng ngay khi camera nhận mặt.
-        Quét 5 tư thế để mở Hợp khuôn mặt và Phá cách.
-        Vòng hướng dẫn chỉ dành cho lượt quét phân loại.
-    </p>
+    Bật camera và khám phá một diện mạo mới. Khi camera nhận diện khuôn mặt,
+    bạn có thể thử ngay những kiểu tóc phù hợp khuôn mặt
+    và Phá cách và chọn phong cách bạn yêu thích.
+</p>
+    </div>
 
     <div class="bo-cuc">
         <div>
-            <section class="hai-khung" aria-label="Camera so sánh">
-                <article class="the">
+            <div class="doi-khung-dien-thoai" id="doi-khung-dien-thoai" role="group" aria-label="Khung camera">
+                <button class="nut nut-phu" type="button" data-khung="goc" aria-controls="the-camera-goc" aria-pressed="false">Ảnh thật</button>
+                <button class="nut nut-phu" type="button" data-khung="thu" aria-controls="the-camera-thu" aria-pressed="true">Thử tóc</button>
+            </div>
+            <section class="hai-khung" id="hai-khung-camera" data-khung="thu" aria-label="Camera so sánh">
+                <article class="the" id="the-camera-goc">
                     <div class="dau-the">
                         <h2>Hình ảnh thật</h2>
                         <span class="nhan">Camera mặc định</span>
@@ -565,7 +1152,7 @@
                     </div>
                 </article>
 
-                <article class="the">
+                <article class="the the-thu-toc" id="the-camera-thu">
                     <div class="dau-the">
                         <h2>Hình ảnh thử tóc</h2>
                         <span class="nhan" id="ten_toc_dang_thu">
@@ -596,6 +1183,8 @@
 
                     <div class="chan-camera">
                         Tóc mới chỉ ghép cho người đang được chọn trong khung.
+                        <a href="{% static 'thu_toc/da_dau_scan.txt' %}" target="_blank"
+                           rel="noopener">Nguồn mẫu đầu 3D</a>
                     </div>
                 </article>
             </section>
@@ -643,7 +1232,7 @@
                     <label>
                         <span>Vị trí lên / xuống</span>
                         <input id="chinh_doc_toc" type="range"
-                               min="-0.3" max="0.3" step="0.005" value="0">
+                               min="-0.65" max="0.65" step="0.005" value="0">
                     </label>
 
                     <label>
@@ -676,7 +1265,10 @@
             </p>
         </div>
 
-        <aside class="the huong-dan cot-tu-van" aria-label="Hướng dẫn quét và chọn kiểu tóc">
+        <aside id="cot_tu_van" class="the huong-dan cot-tu-van"
+               aria-label="Hướng dẫn quét và chọn kiểu tóc">
+            {% include "thu_toc/lua_chon_kieu_toc.html" %}
+
             <div id="bang_huong_dan_quet" class="bang-huong-dan-quet">
                 <h2>Quét trong 5 tư thế</h2>
 
@@ -739,8 +1331,6 @@
                 </div>
             </div>
 
-            {% include "thu_toc/lua_chon_kieu_toc.html" %}
-
             <section class="the ket-qua" id="ket_qua" hidden>
                 <div class="tieu-de-chon">
                     <span class="nhan-muc">DÀNH CHO BẠN</span>
@@ -770,12 +1360,329 @@
     </form>
 
     {% include "thu_toc/chup_anh.html" %}
+
+    {% url 'thu_toc:photobooth_qr:tao' as tao_qr_url %}
+    <template id="ca_mau_nut_qr">
+        <button type="button" class="ca-nut ca-phu" id="ca_tao_qr"
+                data-url-tao="{{ tao_qr_url }}" disabled>Tạo mã QR</button>
+    </template>
+
+    <style>
+        #phong_chup_anh .ca-xuat-anh:has(#ca_tao_qr) {
+            grid-template-columns: minmax(88px, 115px) minmax(0, 1fr) auto;
+            gap: 8px;
+        }
+
+        #phong_chup_anh #ca_tao_qr { width: auto; }
+
+        @media (max-width: 560px) {
+            #phong_chup_anh .ca-xuat-anh:has(#ca_tao_qr) {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+
+            #phong_chup_anh .ca-xuat-anh:has(#ca_tao_qr) > label {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+
+    <style id="bo-cuc-photobooth">
+        html:has(#phong_chup_anh[open]) { overflow: hidden; }
+
+        #phong_chup_anh[open] {
+            --ca-khung-vuong: clamp(200px, 34dvh, 350px);
+            position: fixed;
+            inset: 0;
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            width: min(1390px, calc(100% - 24px));
+            height: min(940px, calc(100dvh - 24px));
+            max-width: none;
+            max-height: none;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        #phong_chup_anh .ca-dau {
+            position: static;
+            flex-wrap: nowrap;
+            gap: 10px;
+            padding: 9px 14px;
+        }
+
+        #phong_chup_anh .ca-thuong-hieu { gap: 8px; }
+        #phong_chup_anh .ca-bieu-tuong { width: 36px; height: 36px; border-radius: 10px; }
+        #phong_chup_anh #ca_tieu_de { font-size: clamp(17px, 1.9vw, 22px); line-height: 1.3; }
+        #phong_chup_anh .ca-mo-ta-dau { margin-top: 2px; }
+        #phong_chup_anh #ca_dong { flex: 0 0 auto; width: auto; }
+
+        #phong_chup_anh .ca-noi-dung {
+            min-height: 0;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            grid-template-areas: "camera xem" "khay khay";
+            align-items: start;
+            align-content: start;
+            gap: 12px;
+            padding: 12px;
+            overflow: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+        }
+
+        #phong_chup_anh .ca-noi-dung > .ca-cot:first-child { display: contents; }
+        #phong_chup_anh .ca-noi-dung > .ca-cot:nth-child(2) { grid-area: xem; gap: 12px; }
+        #phong_chup_anh [aria-labelledby="ca_tieu_de_camera"] { grid-area: camera; }
+        #phong_chup_anh #ca_khoi_khay,
+        #phong_chup_anh .ca-noi-dung > .ca-cot:first-child > #ca_chon_toc { grid-area: khay; }
+        #phong_chup_anh[data-dang-ghep-lai] [aria-labelledby="ca_ten_xem"] { display: none; }
+
+        #phong_chup_anh .ca-dau-khoi { gap: 8px; padding: 9px 12px; }
+        #phong_chup_anh .ca-than-khoi { padding: 10px 12px; }
+        #phong_chup_anh .ca-ten-khoi { align-items: center; gap: 8px; }
+        #phong_chup_anh .ca-so-buoc { display: none; }
+        #phong_chup_anh .ca-ten-khoi h3 { font-size: 15px; line-height: 1.35; }
+
+        #phong_chup_anh [aria-labelledby="ca_tieu_de_camera"] > .ca-dau-khoi p,
+        #phong_chup_anh [aria-labelledby="ca_ten_xem"] > .ca-dau-khoi p { display: none; }
+
+        #phong_chup_anh .ca-che-do {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            width: min(100%, 340px);
+            margin: 0 auto 8px;
+            padding: 3px;
+            gap: 4px;
+        }
+
+        #phong_chup_anh .ca-che-do .ca-nut {
+            min-height: 34px;
+            padding: 4px 7px;
+            font-size: 13px;
+        }
+
+        #phong_chup_anh .ca-camera,
+        #phong_chup_anh .ca-vung-xem {
+            width: min(100%, var(--ca-khung-vuong));
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            aspect-ratio: 1;
+            margin-inline: auto;
+            border-radius: 9px;
+        }
+
+        #phong_chup_anh .ca-camera canvas { object-fit: contain; }
+
+        #phong_chup_anh .ca-vung-xem {
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+            margin-block: 9px;
+            padding: 8px;
+            border: 1px solid var(--ca-vien);
+        }
+
+        #phong_chup_anh #ca_ket_qua {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            border: 0;
+        }
+
+        #phong_chup_anh .ca-hang-chup {
+            grid-template-columns: minmax(108px, 138px) auto auto;
+            justify-content: start;
+            align-items: end;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        #phong_chup_anh #ca_huy { grid-column: auto; }
+        #phong_chup_anh .ca-nhan-truong { margin-bottom: 3px; }
+        #phong_chup_anh .ca-hang-chup .ca-nut,
+        #phong_chup_anh .ca-hang-chup select,
+        #phong_chup_anh #ca_ghep_lai_toc,
+        #phong_chup_anh #ca_doi_toc { min-height: 38px; padding: 5px 10px; font-size: 13px; }
+        #phong_chup_anh #ca_chup { min-inline-size: 126px; }
+        #phong_chup_anh .ca-trang-thai { min-height: 0; margin: 7px 0 0; padding: 6px 9px; font-size: 13px; line-height: 1.45; }
+        #phong_chup_anh #ca_bao_mat_toc:not([hidden]) { gap: 6px 10px; }
+        #phong_chup_anh #ca_ghep_lai_toc { flex: 0 0 auto; }
+
+        #phong_chup_anh .ca-hang-toc:not([hidden]) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            margin-top: 7px;
+            gap: 6px;
+        }
+
+        #phong_chup_anh #ca_doi_toc { justify-self: start; }
+        #phong_chup_anh #ca_chinh_toc,
+        #phong_chup_anh #ca_doi_toc[hidden] + #ca_chinh_toc {
+            grid-column: 1;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 5px 10px 7px;
+            background: #f9fbf8;
+        }
+
+        #phong_chup_anh #ca_cac_thanh_toc {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px 14px;
+        }
+
+        #phong_chup_anh #ca_cac_thanh_toc > label {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+            min-width: 0;
+            margin: 0;
+            color: var(--ca-chu-moi);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        #phong_chup_anh #ca_cac_thanh_toc > label:first-child {
+            grid-column: 1 / -1;
+            font-weight: 700;
+        }
+
+        #phong_chup_anh #ca_cac_thanh_toc > label > input[type="range"] {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 22px;
+            margin: 0;
+            accent-color: var(--ca-xanh);
+        }
+
+        #phong_chup_anh .ca-khay,
+        #phong_chup_anh #ca_danh_sach_toc {
+            max-height: none;
+            overflow: visible;
+        }
+
+        #phong_chup_anh .ca-khay {
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+            gap: 10px;
+            padding: 10px 12px;
+        }
+
+        #phong_chup_anh .ca-khay > p { padding: 8px; }
+        #phong_chup_anh #ca_chon_toc { scroll-margin-top: 8px; }
+        #phong_chup_anh .ca-chon-khung { padding: 8px 12px; }
+        #phong_chup_anh .ca-chon-khung h3 { margin-bottom: 5px; }
+        #phong_chup_anh #ca_cac_khung { gap: 5px; margin-bottom: 7px; }
+        #phong_chup_anh #ca_cac_khung .ca-nut { min-height: 34px; padding: 5px 7px; }
+        #phong_chup_anh .ca-huong-dan-o { padding: 6px 12px; }
+        #phong_chup_anh #ca_can_anh { margin: 8px 12px 10px; padding: 5px 9px 7px; }
+        #phong_chup_anh #ca_can_anh > label { margin: 4px 0; }
+        #phong_chup_anh .ca-chuyen-o { margin-top: 6px; }
+        #phong_chup_anh .ca-khu-chia-se { margin-top: 10px; padding-top: 8px; }
+
+        @media (max-width: 850px) {
+            #phong_chup_anh .ca-noi-dung {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: none;
+            }
+
+            #phong_chup_anh [aria-labelledby="ca_tieu_de_camera"],
+            #phong_chup_anh .ca-noi-dung > .ca-cot:nth-child(2),
+            #phong_chup_anh .ca-noi-dung > .ca-cot:first-child > #ca_chon_toc,
+            #phong_chup_anh #ca_khoi_khay { grid-area: auto; }
+
+            #phong_chup_anh .ca-noi-dung > .ca-cot:nth-child(2) { order: 2; }
+            #phong_chup_anh #ca_khoi_khay { order: 3; }
+        }
+
+        @media (max-width: 520px) {
+            #phong_chup_anh[open] {
+                width: 100%;
+                height: 100dvh;
+                border-radius: 0;
+            }
+
+            #phong_chup_anh .ca-dau { padding: 8px 10px; gap: 8px; }
+            #phong_chup_anh .ca-nhan,
+            #phong_chup_anh .ca-mo-ta-dau,
+            #phong_chup_anh .ca-bieu-tuong { display: none; }
+            #phong_chup_anh #ca_dong { max-width: 51%; padding: 5px 7px; font-size: 12px; }
+            #phong_chup_anh .ca-noi-dung { padding: 8px; gap: 8px; }
+            #phong_chup_anh .ca-hang-chup { grid-template-columns: minmax(0, 1fr) auto; justify-content: stretch; }
+            #phong_chup_anh .ca-hang-chup > label { grid-column: 1 / -1; }
+            #phong_chup_anh #ca_chup { min-inline-size: 0; }
+            #phong_chup_anh #ca_cac_thanh_toc > label > input[type="range"] { min-height: 28px; }
+        }
+    </style>
+
+    <script>
+        (() => {
+            const phong = document.getElementById("phong_chup_anh");
+            if (!phong) return;
+
+            const noiDung = phong.querySelector("#ca_noi_dung");
+            const khayAnh = phong.querySelector("#ca_khoi_khay");
+            if (noiDung && khayAnh) noiDung.append(khayAnh);
+
+            const camera = phong.querySelector(".ca-camera");
+            const hangToc = phong.querySelector("#ca_hang_toc");
+            const chinhToc = phong.querySelector("#ca_chinh_toc");
+            const doiToc = phong.querySelector("#ca_doi_toc");
+
+            if (camera && hangToc) camera.after(hangToc);
+            if (chinhToc && doiToc) chinhToc.after(doiToc);
+
+            const ghepLai = phong.querySelector("#ca_ghep_lai_toc");
+            const chonToc = phong.querySelector("#ca_chon_toc");
+            const khungXem = phong.querySelector("#ca_ket_qua")?.closest(".ca-khoi");
+            if (!ghepLai || !chonToc || !khungXem) return;
+
+            const viTriCu = document.createComment("Vị trí bộ chọn khi đổi kiểu tóc");
+            chonToc.before(viTriCu);
+            let dangGhepLai = false;
+
+            function datViTri(oVungXem) {
+                if (dangGhepLai === oVungXem) return;
+
+                const dangTapTrung = chonToc.contains(document.activeElement)
+                    ? document.activeElement
+                    : null;
+
+                dangGhepLai = oVungXem;
+                phong.toggleAttribute("data-dang-ghep-lai", dangGhepLai);
+
+                if (dangGhepLai) {
+                    khungXem.before(chonToc);
+                    dangTapTrung?.focus();
+                } else {
+                    viTriCu.after(chonToc);
+                }
+            }
+
+            const capNhatViTri = () => {
+                if (chonToc.hidden) {
+                    datViTri(false);
+                } else if (ghepLai.getAttribute("aria-expanded") === "true") {
+                    datViTri(true);
+                }
+            };
+
+            const theoDoi = new MutationObserver(capNhatViTri);
+            theoDoi.observe(ghepLai, { attributes: true, attributeFilter: ["aria-expanded"] });
+            theoDoi.observe(chonToc, { attributes: true, attributeFilter: ["hidden"] });
+
+            ghepLai.addEventListener("click", () => {
+                if (!chonToc.hidden) datViTri(true);
+            });
+        })();
+    </script>
 </main>
 
 <footer>HAULONGHAIR — Tóc bạn xấu để tôi lo</footer>
 
 <script type="module">
-    import { khoiTaoChupAnh } from "{% static 'thu_toc/chup_anh.js' %}";
+    import { khoiTaoChupAnh } from "{% static 'thu_toc/chup_anh.js' %}?v=mo-mang-xa-hoi";
+    import { taoLopDaDau } from "{% static 'thu_toc/lop_da_dau.js' %}?v=on-dinh-anh-camera";
 
     const $ = id => document.getElementById(id);
 
@@ -784,10 +1691,14 @@
     const ctx = canvas.getContext("2d");
     const guide = $("huong_dan");
     const gc = guide.getContext("2d");
+    const lopDaDau = taoLopDaDau({
+        lib: new URL("{% static 'thu_toc/mediapipe/vision_bundle.js' %}", location.href).href,
+        wasm: new URL("{% static 'thu_toc/mediapipe/wasm' %}", location.href).href,
+        model: new URL("{% static 'thu_toc/mediapipe/phan_vung_toc.tflite' %}", location.href).href,
+        luoi: new URL("{% static 'thu_toc/da_dau_scan.bin' %}", location.href).href,
+        anhDa: new URL("{% static 'thu_toc/da_dau_scan.jpg' %}", location.href).href
+    });
 
-    const BAT_XOA_TOC = false; // Tạm tắt, giữ nguyên cấu trúc để bật lại sau.
-
-    const API_HAIR = "{% url 'thu_toc:xoa_toc_camera' %}";
     const API_FACE = "{% url 'thu_toc:quet_khuon_mat' %}";
 
     const OVAL = [
@@ -807,6 +1718,7 @@
 
     let stream = null;
     let worker = null;
+    let detectorTrenTrang = null;
     let ready = false;
     let workerBusy = false;
     let epoch = 0;
@@ -818,8 +1730,6 @@
     // Theo dõi người độc lập với lượt quét phân loại.
     let tracks = [];
     let nextId = 1;
-    let hairBusy = false;
-    let hairController = null;
 
     // Chỉ người có ID approved mới được ghép tóc mới.
     let scan = null;
@@ -863,6 +1773,7 @@
     }
 
     function buttons() {
+        $("cot_tu_van").toggleAttribute("data-dang-quet", !!scan || scanBusy);
         $("nut_bat").disabled = !!stream || opening;
         $("nut_tat").disabled = !stream && !opening;
 
@@ -938,10 +1849,6 @@
         scanController = null;
         scanBusy = false;
 
-        hairController?.abort();
-        hairController = null;
-        hairBusy = false;
-
         cancelAnimationFrame(raf);
         raf = 0;
 
@@ -951,10 +1858,13 @@
 
         worker?.terminate();
         worker = null;
+        detectorTrenTrang?.close();
+        detectorTrenTrang = null;
         ready = false;
         workerBusy = false;
 
         tracks = [];
+        lopDaDau.dung();
         revokePerson();
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1012,14 +1922,17 @@
 
     // Giữ lựa chọn tóc khi mất dấu ngắn; không vẽ lên vị trí không chắc chắn.
     const GIU_DAU_NGUOI_DA_QUET = 2500;
+    const GIU_VI_TRI_TOC = 1050;
+    const MO_DAN_TOC = 250;
 
-    function updateTracks(faces, t, blends = []) {
+    function updateTracks(faces, t, blends = [], maTran = []) {
         const w = video.videoWidth;
         const h = video.videoHeight;
         const seen = faces.map((p, i) => ({
             pts: p,
             a: anchor(p, w, h),
-            blend: blends[i]?.categories || []
+            blend: blends[i]?.categories || [],
+            maTran: maTran[i] || null
         })).filter(x => x.a);
 
         const previous = tracks.filter(x =>
@@ -1031,7 +1944,7 @@
             const age = t - tr.last;
 
             // Không tự nhận lại người đã mất dấu quá lâu chỉ dựa vào vị trí.
-            if (age > 1200) continue;
+            if (age > (tr.id === approved ? GIU_VI_TRI_TOC + MO_DAN_TOC : 1200)) continue;
 
             const dt = Math.min(age, 250);
             const px = tr.a.cx / w + (tr.vx || 0) * dt;
@@ -1091,8 +2004,6 @@
             if (!tr) {
                 tr = {
                     id: nextId++, first: t, last: t,
-                    patch: null, state: "waiting", retryAt: 0,
-                    error: "", errorYaw: null, attempts: 0,
                     vx: 0, vy: 0
                 };
 
@@ -1116,6 +2027,7 @@
             tr.pts = f.pts;
             tr.a = f.a;
             tr.blend = f.blend;
+            tr.maTran = f.maTran;
             tr.last = t;
             tr.suspended = false;
 
@@ -1153,45 +2065,6 @@
         return tracks.filter(x => !x.suspended && t - x.last < 350);
     }
 
-    function cropHead(tr) {
-        const w = video.videoWidth;
-        const h = video.videoHeight;
-        const b = tr.a.box;
-
-        // Mở rộng vùng mặt để bao gồm đỉnh đầu và tóc.
-        const x = Math.max(
-            0,
-            Math.floor((b.x - b.w * .65) * w)
-        );
-
-        const y = Math.max(
-            0,
-            Math.floor((b.y - b.h * 1.05) * h)
-        );
-
-        const x1 = Math.min(
-            w,
-            Math.ceil((b.x + b.w * 1.65) * w)
-        );
-
-        const y1 = Math.min(
-            h,
-            Math.ceil((b.y + b.h * 1.18) * h)
-        );
-
-        const c = document.createElement("canvas");
-        c.width = x1 - x;
-        c.height = y1 - y;
-
-        c.getContext("2d").drawImage(
-            video,
-            x, y, c.width, c.height,
-            0, 0, c.width, c.height
-        );
-
-        return c;
-    }
-
     async function requestJSON(url, options, signal) {
         const r = await fetch(url, {
             credentials: "same-origin",
@@ -1222,297 +2095,14 @@
         return k;
     }
 
-    function pause(ms, signal) {
-        return new Promise((resolve, reject) => {
-            if (signal.aborted) {
-                reject(
-                    new DOMException("Đã hủy", "AbortError")
-                );
-                return;
-            }
-
-            const abort = () => {
-                clearTimeout(timer);
-
-                reject(
-                    new DOMException("Đã hủy", "AbortError")
-                );
-            };
-
-            const timer = setTimeout(() => {
-                signal.removeEventListener("abort", abort);
-                resolve();
-            }, ms);
-
-            signal.addEventListener("abort", abort, {
-                once: true
-            });
-        });
-    }
-
-    async function removeTrack(tr) {
-        if (!BAT_XOA_TOC || hairBusy || !stream) return;
-
-        hairBusy = true;
-        tr.state = "running";
-        tr.attempts++;
-
-        const myEpoch = epoch;
-        const controller = new AbortController();
-        hairController = controller;
-
-        const yaw = tr.a.yaw;
-        const started = performance.now();
-
-        const timer = setInterval(() => {
-            if (myEpoch === epoch) {
-                const seconds = Math.floor(
-                    (performance.now() - started) / 1000
-                );
-
-                hairMsg(
-                    "Đang xóa tóc người " +
-                    " Camera vẫn hoạt động."
-                );
-            }
-        }, 1000);
-
-        try {
-            const c = cropHead(tr);
-
-            if (c.width < 128 || c.height < 128) {
-                throw Error(
-                    "Vùng đầu quá nhỏ để AI xử lý."
-                );
-            }
-
-            const blob = await new Promise(resolve => {
-                c.toBlob(resolve, "image/jpeg", .95);
-            });
-
-            if (!blob) {
-                throw Error("Không tạo được ảnh camera.");
-            }
-
-            if (
-                myEpoch !== epoch ||
-                controller.signal.aborted
-            ) {
-                return;
-            }
-
-            const csrf = document.querySelector(
-                "[name=csrfmiddlewaretoken]"
-            )?.value;
-
-            if (!csrf) {
-                throw Error("Thiếu CSRF token.");
-            }
-
-            const form = new FormData();
-            form.append("anh", blob, "camera.jpg");
-
-            const job = await requestJSON(
-                API_HAIR,
-                {
-                    method: "POST",
-                    headers: {
-                        "X-CSRFToken": csrf
-                    },
-                    body: form
-                },
-                controller.signal
-            );
-
-            let k;
-
-            while (true) {
-                await pause(2000, controller.signal);
-
-                k = await requestJSON(
-                    API_HAIR + "?id=" +
-                    encodeURIComponent(job.id),
-                    {},
-                    controller.signal
-                );
-
-                if (k.trang_thai === "xong") break;
-
-                if (k.trang_thai === "loi") {
-                    throw Error(
-                        k.thong_bao ||
-                        "AI không xử lý được ảnh."
-                    );
-                }
-
-                if (
-                    performance.now() - started > 930000
-                ) {
-                    throw Error(
-                        "Tác vụ quá thời gian chờ."
-                    );
-                }
-            }
-
-            const img = new Image();
-            img.src = k.anh;
-
-            await img.decode();
-
-            // Người đã rời khung thì bỏ kết quả cũ.
-            if (
-                myEpoch !== epoch ||
-                controller.signal.aborted ||
-                !tracks.includes(tr)
-            ) {
-                return;
-            }
-
-            const a = anchor(
-                k.landmarks,
-                img.width,
-                img.height
-            );
-
-            if (!a) {
-                throw Error(
-                    "Ảnh kết quả thiếu điểm neo."
-                );
-            }
-
-            tr.patch = { img, a };
-            tr.state = "done";
-            tr.error = "";
-
-        } catch (e) {
-            if (
-                myEpoch === epoch &&
-                !controller.signal.aborted &&
-                tracks.includes(tr)
-            ) {
-                console.error("[Xóa tóc]", e);
-
-                tr.error = e.name === "TypeError"
-                    ? "Mất kết nối tới Django. " +
-                      "Kiểm tra terminal chạy web."
-                    : e.message;
-
-                tr.errorYaw = yaw;
-                tr.retryAt = performance.now() + 10000;
-
-                if (e.status === 429) {
-                    tr.state = "waiting";
-                    tr.attempts--;
-                    tr.retryAt = performance.now() + 3000;
-
-                } else {
-                    tr.state = "error";
-                }
-
-                hairMsg(
-                    "Người #" + tr.id + ": " + tr.error,
-                    true
-                );
-            }
-
-        } finally {
-            clearInterval(timer);
-
-            if (hairController === controller) {
-                hairController = null;
-                hairBusy = false;
-            }
-        }
-    }
-
-    function autoHair(t) {
-        if (!BAT_XOA_TOC || hairBusy) return;
-
-        const people = current(t);
-
-        if (!people.length) {
-            hairMsg(
-            );
-            return;
-        }
-
-        // Thử lại có giới hạn khi người đó đổi tư thế.
-        for (const tr of people) {
-            if (
-                tr.state === "error" &&
-                tr.attempts < 3 &&
-                t > tr.retryAt &&
-                Math.abs(tr.a.yaw - tr.errorYaw) > .06
-            ) {
-                tr.state = "waiting";
-            }
-        }
-
-        // Không kiểm tra vòng đỏ, khoảng cách quét,
-        // kết quả phân loại hay quyền ghép tóc ở đây.
-        const next = people
-            .filter(x =>
-                x.state === "waiting" &&
-                t >= x.retryAt &&
-                t - x.first >= 300
-            )
-            .sort((a, b) => a.first - b.first)[0];
-
-        if (next) {
-            void removeTrack(next);
-            return;
-        }
-
-        const done = people.filter(x => x.patch).length;
-        const errors = people.filter(x => x.state === "error");
-
-        hairMsg(
-            "Phát hiện " + people.length +
-            " người · Đã xử lý " + done + "." +
-            (
-                errors.length
-                    ? " Người #" + errors[0].id +
-                      ": " + errors[0].error
-                    : ""
-            ),
-            !!errors.length
-        );
-    }
-
-    function drawPatch(tr, w, h) {
-        if (!BAT_XOA_TOC || !tr.patch) return;
-
-        const n = anchor(tr.pts, w, h);
-        const a = tr.patch.a;
-        const s = n.d / a.d;
-        const dg = n.g - a.g;
-
-        // Không kéo mẫu chính diện sang một góc đầu
-        // mà nó không còn phù hợp.
-        if (
-            Math.abs(n.yaw - a.yaw) > .10 ||
-            Math.abs(n.pitch - a.pitch) > .15 ||
-            Math.abs(dg) > .25 ||
-            s < .35 ||
-            s > 4
-        ) {
-            return;
-        }
-
-        ctx.save();
-        ctx.translate(n.cx, n.cy);
-        ctx.rotate(dg);
-        ctx.scale(s, s);
-        ctx.drawImage(tr.patch.img, -a.cx, -a.cy);
-        ctx.restore();
-    }
-
-    async function chooseHair(toc, b) {
+    async function chooseHair(toc, b, chupAnh = null) {
         tocDangCho = null;
 
+        const id = chupAnh ? chupAnh.id : approved;
+
         if (
-            !approved ||
-            !current().some(x => x.id === approved)
+            !id ||
+            !current().some(x => x.id === id)
         ) {
             msg(
                 "Giữ người đang thử tóc trong khung " +
@@ -1522,7 +2112,6 @@
             return;
         }
 
-        const id = approved;
         const myEpoch = epoch;
         const token = ++hairLoad;
 
@@ -1537,11 +2126,13 @@
 
             if (
                 token !== hairLoad ||
-                approved !== id ||
-                myEpoch !== epoch
+                myEpoch !== epoch ||
+                (chupAnh ? !chupAnh.conHieuLuc() : approved !== id)
             ) {
                 return;
             }
+
+            if (chupAnh) approved = id;
 
             hair = toc;
             hairImage = img;
@@ -1560,6 +2151,8 @@
             msg(
                 "Tóc mới đang ghép cho người được chọn."
             );
+
+            return true;
 
         } catch (e) {
             msg("Không tải được ảnh tóc.", true);
@@ -1584,11 +2177,7 @@
             : d;
     }
 
-    function drawHair(w, h, t) {
-        if (!hairImage || !hair || !approved) return;
-
-        const tr = current(t).find(x => x.id === approved);
-
+    function drawHair(w, h, t, tr) {
         if (!tr) {
             hairPose = null;
             return;
@@ -1938,6 +2527,7 @@
         const tr = people[0];
         const check = scanQuality(tr);
         tr.scanOK = check.ok;
+        tr.chatLuong = check.q;
 
         if (!scan) return;
 
@@ -2429,6 +3019,9 @@
 
         // Bổ sung mở hai nhóm sau lượt quét được AI chấp nhận.
         moLuaChonSauQuet(k);
+        ketQuaQuetChupAnh = approved && k.chap_nhan === true
+            ? { id: approved, epoch, k }
+            : null;
 
         $("nhan_ket_qua").textContent =
             k.nhan_hien_thi ||
@@ -2509,6 +3102,7 @@
                 const b = document.createElement("button");
                 b.type = "button";
                 b.className = "nut nut-thu-toc";
+                b.dataset.maToc = String(toc.ma);
                 b.textContent = "Thử kiểu tóc này";
                 b.setAttribute("aria-pressed", "false");
 
@@ -2566,6 +3160,27 @@
         gc.setLineDash([]);
     }
 
+    const TAI_NGUYEN_QUET = {
+        lib: new URL("{% static 'thu_toc/mediapipe/vision_bundle.js' %}", location.href).href,
+        wasm: new URL("{% static 'thu_toc/mediapipe/wasm' %}", location.href).href,
+        options: {
+            baseOptions: {
+                modelAssetPath: new URL("{% static 'thu_toc/mediapipe/face_landmarker.task' %}", location.href).href,
+                delegate: "CPU"
+            },
+            runningMode: "VIDEO",
+            numFaces: 5,
+            minFaceDetectionConfidence: .50,
+            minFacePresenceConfidence: .50,
+            minTrackingConfidence: .50,
+            outputFaceBlendshapes: true,
+            outputFacialTransformationMatrixes: true
+        }
+    };
+
+    const khungNhanDien = document.createElement("canvas");
+    const veKhungNhanDien = khungNhanDien.getContext("2d");
+
     const WORKER = `
         let detector = null;
 
@@ -2583,33 +3198,7 @@
                         p.wasm
                     );
 
-                    const opts = {
-                        baseOptions: {
-                            modelAssetPath: p.model,
-                            delegate: "GPU"
-                        },
-                        runningMode: "VIDEO",
-                        numFaces: 5,
-                        minFaceDetectionConfidence: .6,
-                        minFacePresenceConfidence: .6,
-                        minTrackingConfidence: .6,
-                        outputFaceBlendshapes: true
-                    };
-
-                    try {
-                        detector = await FaceLandmarker.createFromOptions(
-                            fs,
-                            opts
-                        );
-
-                    } catch (e) {
-                        opts.baseOptions.delegate = "CPU";
-
-                        detector = await FaceLandmarker.createFromOptions(
-                            fs,
-                            opts
-                        );
-                    }
+                    detector = await FaceLandmarker.createFromOptions(fs, p.options);
 
                     self.postMessage({
                         type: "ready"
@@ -2633,13 +3222,14 @@
                         type: "faces",
                         faces: r.faceLandmarks,
                         blends: r.faceBlendshapes,
+                        maTran: r.facialTransformationMatrixes.map(m => m.data),
                         time: p.time
                     });
 
                 } catch (e) {
                     self.postMessage({
                         type: "error",
-                        message: "Theo dõi mặt lỗi: " + e.message
+                        message: "Theo dõi mặt lỗi: " + (e.stack || e.message)
                     });
 
                 } finally {
@@ -2648,6 +3238,161 @@
             }
         };
     `;
+
+    function nhanDienSanSang() {
+        ready = true;
+        msg("Camera sẵn sàng. Bạn có thể quét mặt hoặc thử tóc.");
+        hairMsg("");
+        buttons();
+    }
+
+    function baoLoiNhanDien(message) {
+        ready = false;
+        workerBusy = false;
+        msg(message, true);
+        hairMsg(message, true);
+        buttons();
+    }
+
+    async function khoiDongNhanDienTrenTrang(id) {
+        ready = false;
+        workerBusy = false;
+        msg("Đang nạp bộ nhận diện khuôn mặt…");
+        try {
+            const { FaceLandmarker, FilesetResolver } = await import(TAI_NGUYEN_QUET.lib);
+            const fs = await FilesetResolver.forVisionTasks(TAI_NGUYEN_QUET.wasm);
+            if (id !== epoch) return;
+
+            const detector = await FaceLandmarker.createFromOptions(fs, TAI_NGUYEN_QUET.options);
+            if (id !== epoch) {
+                detector.close();
+                return;
+            }
+            detectorTrenTrang = detector;
+            nhanDienSanSang();
+        } catch (e) {
+            if (id === epoch) baoLoiNhanDien("Không nạp được MediaPipe: " + e.message);
+        }
+    }
+
+    function khoiDongNhanDien(id) {
+        const laIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        // MediaPipe có thể cần canvas DOM trên WebKit, nên iOS chạy trên trang.
+        if (laIOS || typeof Worker !== "function" || typeof createImageBitmap !== "function") {
+            void khoiDongNhanDienTrenTrang(id);
+            return;
+        }
+
+        const url = URL.createObjectURL(new Blob([WORKER], { type: "text/javascript" }));
+        try {
+            const boNhanDien = new Worker(url);
+            worker = boNhanDien;
+
+            const doiSangTrang = () => {
+                if (id !== epoch || worker !== boNhanDien) return;
+                boNhanDien.terminate();
+                worker = null;
+                void khoiDongNhanDienTrenTrang(id);
+            };
+
+            boNhanDien.onmessage = ({ data }) => {
+                if (id !== epoch || worker !== boNhanDien) return;
+                if (data.type === "ready") {
+                    nhanDienSanSang();
+                } else if (data.type === "faces") {
+                    workerBusy = false;
+                    if (performance.now() - data.time < 1000) {
+                        updateTracks(data.faces, data.time, data.blends, data.maTran);
+                    }
+                } else {
+                    doiSangTrang();
+                }
+            };
+            boNhanDien.onerror = doiSangTrang;
+            boNhanDien.postMessage({ type: "init", ...TAI_NGUYEN_QUET });
+        } catch {
+            worker?.terminate();
+            worker = null;
+            void khoiDongNhanDienTrenTrang(id);
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+    }
+
+    function taoKhungNhanDien(w, h, tangSang) {
+        const tiLe = Math.min(1, 640 / Math.max(w, h));
+        const rong = Math.max(1, Math.round(w * tiLe));
+        const cao = Math.max(1, Math.round(h * tiLe));
+
+        if (khungNhanDien.width !== rong || khungNhanDien.height !== cao) {
+            khungNhanDien.width = rong;
+            khungNhanDien.height = cao;
+        }
+
+        veKhungNhanDien.drawImage(video, 0, 0, rong, cao);
+        if (tangSang > 0) {
+            veKhungNhanDien.save();
+            veKhungNhanDien.globalCompositeOperation = "screen";
+            veKhungNhanDien.globalAlpha = tangSang;
+            veKhungNhanDien.drawImage(video, 0, 0, rong, cao);
+            veKhungNhanDien.restore();
+        }
+        return khungNhanDien;
+    }
+
+    function nhanDienKhungTrenTrang(w, h, t, tangSang) {
+        try {
+            const anh = taoKhungNhanDien(w, h, tangSang);
+            const ketQua = detectorTrenTrang.detectForVideo(anh, t);
+            updateTracks(
+                ketQua.faceLandmarks,
+                t,
+                ketQua.faceBlendshapes,
+                ketQua.facialTransformationMatrixes.map(m => m.data)
+            );
+        } catch (e) {
+            baoLoiNhanDien("Theo dõi mặt lỗi: " + e.message);
+        }
+    }
+
+    function guiKhungNhanDien(w, h, t) {
+        const nguoi = tracks.find(tr => !tr.suspended && t - tr.last < 1300 &&
+            (approved ? tr.id === approved : tracks.length === 1));
+        const anhSang = nguoi?.chatLuong?.light ?? 82;
+        const tangSang = Math.min(.55, Math.max(0, (82 - anhSang) / 95));
+
+        if (detectorTrenTrang) {
+            nhanDienKhungTrenTrang(w, h, t, tangSang);
+            return;
+        }
+
+        const boNhanDien = worker;
+        if (!boNhanDien) return;
+        workerBusy = true;
+        const tiLe = Math.min(1, 640 / Math.max(w, h));
+        const khung = tangSang > 0
+            ? createImageBitmap(taoKhungNhanDien(w, h, tangSang))
+            : createImageBitmap(video, {
+                resizeWidth: Math.max(1, Math.round(w * tiLe)),
+                resizeHeight: Math.max(1, Math.round(h * tiLe))
+            });
+        khung.then(img => {
+            if (worker !== boNhanDien) {
+                img.close();
+                return;
+            }
+            try {
+                boNhanDien.postMessage({ type: "frame", image: img, time: t }, [img]);
+            } catch (e) {
+                img.close();
+                throw e;
+            }
+        }).catch(() => {
+            if (worker === boNhanDien) workerBusy = false;
+        });
+    }
 
     async function openCamera() {
         if (stream || opening) return;
@@ -2682,86 +3427,7 @@
                 e.hidden = true;
             });
 
-            const u = URL.createObjectURL(
-                new Blob([WORKER], {
-                    type: "text/javascript"
-                })
-            );
-
-            worker = new Worker(u);
-            URL.revokeObjectURL(u);
-
-            worker.onmessage = e => {
-                if (id !== epoch) return;
-
-                const p = e.data;
-
-                if (p.type === "ready") {
-                    ready = true;
-
-                    msg(
-                        "Camera sẵn sàng. Chọn tóc người nổi tiếng " 
-                    );
-
-                    buttons();
-
-                } else if (p.type === "faces") {
-                    workerBusy = false;
-
-                    if (
-                        performance.now() - p.time < 1000
-                    ) {
-                        updateTracks(
-                            p.faces,
-                            p.time,
-                            p.blends
-                        );
-                    }
-
-                } else {
-                    workerBusy = false;
-                    ready = false;
-                    msg(p.message, true);
-                    hairMsg(p.message, true);
-                    buttons();
-                }
-            };
-
-            worker.onerror = e => {
-                if (id !== epoch) return;
-
-                console.error("MediaPipe worker:", e);
-
-                ready = false;
-                workerBusy = false;
-
-                msg(
-                    "Bộ theo dõi mặt gặp lỗi. " +
-                    "Tắt rồi bật camera.",
-                    true
-                );
-
-                buttons();
-            };
-
-            worker.postMessage({
-                type: "init",
-
-                lib: new URL(
-                    "{% static 'thu_toc/mediapipe/vision_bundle.js' %}",
-                    location.href
-                ).href,
-
-                wasm: new URL(
-                    "{% static 'thu_toc/mediapipe/wasm/' %}",
-                    location.href
-                ).href,
-
-                model: new URL(
-                    "{% static 'thu_toc/mediapipe/face_landmarker.task' %}",
-                    location.href
-                ).href
-            });
+            khoiDongNhanDien(id);
 
             s.getVideoTracks().forEach(t => {
                 t.addEventListener("ended", () => {
@@ -2787,6 +3453,36 @@
         }
     }
 
+    function veTocDangThu(w, h, t) {
+        const activeTracks = current(t);
+        const dangThu = !scan && !scanBusy && hairImage && hair && approved;
+        const nguoiDangThu = dangThu
+            ? tracks.find(tr => tr.id === approved && !tr.suspended)
+            : null;
+        const tuoiViTri = nguoiDangThu ? t - nguoiDangThu.last : Infinity;
+        const gioiHan = GIU_VI_TRI_TOC + MO_DAN_TOC;
+        const coMatKhac = activeTracks.some(tr => tr.id !== approved);
+        const giuViTriCu = hairPose && !coMatKhac && tuoiViTri < gioiHan;
+
+        if (!nguoiDangThu || (!activeTracks.includes(nguoiDangThu) && !giuViTriCu)) {
+            hairPose = null;
+            lopDaDau.chuanBi?.(video, activeTracks, approved, t);
+            return;
+        }
+
+        const doDamMucTieu = Math.min(1, (gioiHan - tuoiViTri) / MO_DAN_TOC);
+        const doDam = hairPose
+            ? Math.min(doDamMucTieu, hairPose.doDam + Math.max(0, t - hairPose.t) / 100)
+            : doDamMucTieu;
+
+        ctx.save();
+        ctx.globalAlpha *= doDam;
+        lopDaDau.ve(ctx, video, [nguoiDangThu], approved, t, true, gioiHan);
+        drawHair(w, h, t, nguoiDangThu);
+        hairPose.doDam = doDam;
+        ctx.restore();
+    }
+
     function render() {
         if (!stream) return;
 
@@ -2805,22 +3501,11 @@
 
             ctx.drawImage(video, 0, 0, w, h);
 
-            const people = current(t);
-
-            // Mỗi người dùng vùng xóa tóc của chính họ.
-            for (const tr of people) {
-                drawPatch(tr, w, h);
-            }
-
             // Bổ sung thử tóc người nổi tiếng khi nhận mặt.
-            thuTocNguoiKhiCoMat(t);
+            thuTocKhiCoMat(t);
 
-            // Chỉ ID approved được ghép tóc mới.
-            drawHair(w, h, t);
+            veTocDangThu(w, h, t);
             drawGuide();
-
-            // Hoàn toàn độc lập với điều kiện vòng đỏ/xanh.
-            if (BAT_XOA_TOC && ready) autoHair(t);
 
             if (
                 ready &&
@@ -2830,28 +3515,7 @@
             ) {
                 lastDetect = t;
                 lastFrame = video.currentTime;
-                workerBusy = true;
-
-                const id = epoch;
-
-                createImageBitmap(video, {
-                    resizeWidth: 640,
-                    resizeHeight: Math.round(640 * h / w)
-                }).then(img => {
-                    if (id !== epoch || !worker) {
-                        img.close();
-                        return;
-                    }
-
-                    worker.postMessage({
-                        type: "frame",
-                        image: img,
-                        time: t
-                    }, [img]);
-
-                }).catch(() => {
-                    if (id === epoch) workerBusy = false;
-                });
+                guiKhungNhanDien(w, h, t);
             }
         }
 
@@ -2895,16 +3559,100 @@
         if (document.hidden) stop(false);
     });
 
+    let ketQuaQuetChupAnh = null;
+
+    function moPhienTocChupAnh() {
+        const daQuet = ketQuaQuetChupAnh?.epoch === epoch &&
+                       ketQuaQuetChupAnh.id === approved
+            ? ketQuaQuetChupAnh.k
+            : null;
+        let idDangGhepLai = null;
+
+        return {
+            ketQuaQuet: daQuet && {
+                hop: daQuet.cac_toc_goi_y || [],
+                pha: (daQuet.cac_toc_pha_cach || []).filter(toc => !toc.nguoi_noi_tieng)
+            },
+
+            async timTocNguoi(q, trang, signal) {
+                const url = new URL(API_NGUOI, location.href);
+                url.searchParams.set("q", q);
+                url.searchParams.set("trang", trang);
+
+                const r = await fetch(url, { signal });
+                if (!r.ok) throw Error("Không tải được danh sách. Bấm Tìm để thử lại.");
+                return r.json();
+            },
+
+            async ghep(toc, conMo) {
+                if (!stream && conMo()) await openCamera();
+                if (!conMo()) return;
+
+                if (!stream || !ready || scan || scanBusy) {
+                    throw Error("Camera chưa sẵn sàng. Chờ camera nhận mặt rồi thử lại.");
+                }
+
+                const people = current();
+                const nguoi = approved
+                    ? people.find(x => x.id === approved)
+                    : people.length === 1 && performance.now() - people[0].first >= 400
+                        ? people[0]
+                        : null;
+
+                if (!nguoi) {
+                    throw Error("Giữ mình bạn trong khung camera rồi chọn lại kiểu tóc.");
+                }
+
+                const idTruoc = approved;
+                const ma = String(toc.ma);
+                const nut = [...document.querySelectorAll(".nut-thu-toc[data-ma-toc]")]
+                    .find(b => b.dataset.maToc === ma) || document.createElement("button");
+
+                const daGhep = await chooseHair(toc, nut, {
+                    id: nguoi.id,
+                    conHieuLuc: () => {
+                        if (!conMo() || approved !== idTruoc || !ready) return false;
+
+                        const dangThay = current();
+                        return idTruoc
+                            ? dangThay.some(x => x.id === nguoi.id)
+                            : dangThay.length === 1 && dangThay[0].id === nguoi.id;
+                    }
+                });
+
+                if (!daGhep) {
+                    throw Error("Chưa ghép được tóc. Giữ mặt trong khung và thử lại.");
+                }
+
+                if (!idTruoc) {
+                    if (conMo()) {
+                        idDangGhepLai = nguoi.id;
+                    } else if (approved === nguoi.id) {
+                        revokePerson();
+                    }
+                }
+            },
+
+            dong() {
+                if (idDangGhepLai && approved === idDangGhepLai) revokePerson();
+            }
+        };
+    }
+
     khoiTaoChupAnh({
         nguon: () => canvas,
-
-        // Mất tóc hoặc mất quyền thử tóc thì khóa phòng chụp.
+        moPhienToc: moPhienTocChupAnh,
+        thanhChinhToc: [
+            [$("chinh_co_toc"), "Kích thước tóc"],
+            [$("chinh_doc_toc"), "Vị trí lên / xuống"],
+            [$("chinh_ngang_toc"), "Vị trí trái / phải"],
+            [$("chinh_xoay_toc"), "Xoay trái / phải"],
+            [$("chinh_sang_toc"), "Độ sáng tóc"]
+        ],
         conKieuToc: () =>
             !!stream &&
             !!hairImage &&
             !!approved,
-
-        // Mất dấu thoáng qua chỉ tạm dừng đếm ngược.
         sanSang: () =>
             !!stream &&
             ready &&
@@ -2918,16 +3666,27 @@
 </script>
 
 <script>
-    // Chỉ ẩn hướng dẫn khi lượt quét đã được AI chấp nhận.
     (() => {
         const huongDan = document.getElementById("bang_huong_dan_quet");
         const boChon = document.getElementById("kc_chon");
+        const oTim = document.getElementById("kc_tu_khoa");
 
         if (!huongDan || !boChon) return;
 
+        const chuMoCu = oTim?.getAttribute("placeholder");
         const capNhatBoCuc = () => {
-            huongDan.hidden =
-                boChon.dataset.quetThanhCong === "true";
+            const daQuet = boChon.dataset.quetThanhCong === "true";
+            huongDan.hidden = daQuet;
+
+            if (!oTim) return;
+
+            if (!daQuet) {
+                oTim.setAttribute("placeholder", "Thử tóc người nổi tiếng không cần quét");
+            } else if (chuMoCu === null) {
+                oTim.removeAttribute("placeholder");
+            } else {
+                oTim.setAttribute("placeholder", chuMoCu);
+            }
         };
 
         new MutationObserver(capNhatBoCuc).observe(boChon, {
@@ -2935,8 +3694,107 @@
             attributeFilter: ["data-quet-thanh-cong"]
         });
 
+        for (const [id, goiYBanDau] of [
+            ["kc_trang_thai", "Nhập tên rồi bấm Tìm. Tóc người nổi tiếng không cần quét 5 tư thế."],
+            ["kc_thong_bao_tim", "Nhập tên người bạn muốn tìm rồi bấm Tìm."]
+        ]) {
+            const hienThi = document.getElementById(id);
+            if (!hienThi) continue;
+
+            const capNhatGoiY = () => {
+                const noiDung = hienThi.textContent.replace(/\s+/g, " ").trim();
+                hienThi.toggleAttribute("data-goi-y-ban-dau", !noiDung || noiDung === goiYBanDau);
+            };
+
+            new MutationObserver(capNhatGoiY).observe(hienThi, {
+                childList: true,
+                characterData: true,
+                subtree: true
+            });
+            capNhatGoiY();
+        }
+
         capNhatBoCuc();
     })();
 </script>
+<script>
+    (() => {
+        const nutMenu = document.getElementById("nut_menu");
+        const dieuHuong = document.getElementById("dieu_huong");
+        const kichThuocNho = window.matchMedia("(max-width: 1000px)");
+        const dauTrang = nutMenu.closest(".dau-trang");
+        const taiKhoan = dauTrang.querySelector(".tai-khoan");
+
+        function datMenu(mo) {
+            dieuHuong.hidden = !mo;
+
+            nutMenu.setAttribute(
+                "aria-expanded",
+                String(mo)
+            );
+
+            nutMenu.setAttribute(
+                "aria-label",
+                mo ? "Đóng menu" : "Mở menu"
+            );
+
+            if (!mo && taiKhoan) {
+                taiKhoan.open = false;
+            }
+        }
+
+        function dongBoMenu() {
+            datMenu(!kichThuocNho.matches);
+        }
+
+        nutMenu.addEventListener("click", () => {
+            datMenu(dieuHuong.hidden);
+        });
+
+        if (kichThuocNho.addEventListener) {
+            kichThuocNho.addEventListener(
+                "change",
+                dongBoMenu
+            );
+        } else {
+            kichThuocNho.addListener(dongBoMenu);
+        }
+
+        dongBoMenu();
+
+        document.addEventListener("click", e => {
+            if (taiKhoan && !taiKhoan.contains(e.target)) {
+                taiKhoan.open = false;
+            }
+
+            if (
+                kichThuocNho.matches &&
+                !dieuHuong.hidden &&
+                !dauTrang.contains(e.target)
+            ) {
+                datMenu(false);
+            }
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Escape") return;
+
+            if (taiKhoan && taiKhoan.open) {
+                taiKhoan.open = false;
+                taiKhoan.querySelector("summary").focus();
+
+            } else if (
+                kichThuocNho.matches &&
+                !dieuHuong.hidden
+            ) {
+                datMenu(false);
+                nutMenu.focus();
+            }
+        });
+    })();
+</script>
+{% include "thu_toc/gop_y.html" %}
+{% include "thu_toc/huong_dan_xoay_may.html" %}
+{% include "thu_toc/bo_cuc_dien_thoai_phong_thu.html" %}
 </body>
 </html>

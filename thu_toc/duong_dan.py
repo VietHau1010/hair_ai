@@ -1,13 +1,14 @@
-from django.urls import path
+from django.urls import include, path
 
-from . import views, xu_ly_anh
-from .views_xoa_toc import xoa_toc_camera
+from . import gop_y, views, xu_ly_anh
 
 
 app_name = "thu_toc"
 
 
 urlpatterns = [
+    path("gop-y/gui/", gop_y.gui_gop_y, name="gui_gop_y"),
+
     path(
         "",
         views.trang_chu,
@@ -33,12 +34,6 @@ urlpatterns = [
     ),
 
     path(
-        "api/hair/remove/",
-        xoa_toc_camera,
-        name="xoa_toc_camera",
-    ),
-
-    path(
         "anh-da-chup/",
         xu_ly_anh.danh_sach_anh_da_chup,
         name="danh_sach_anh_da_chup",
@@ -61,4 +56,6 @@ urlpatterns = [
         xu_ly_anh.xoa_anh_da_chup,
         name="xoa_anh_da_chup",
     ),
+
+    path("qr-anh/", include("thu_toc.photobooth_qr")),
 ]

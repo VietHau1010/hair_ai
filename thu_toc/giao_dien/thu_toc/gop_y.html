@@ -1,0 +1,191 @@
+{% if request.user.is_authenticated and not request.user.is_staff and not request.user.is_superuser %}
+<div class="hl-gop-y" data-hl-gop-y>
+<style>
+    .hl-gop-y {
+        --gop-chu: #26362d;
+        --gop-xanh: #285b43;
+        --gop-phu: #58685e;
+        --gop-nhat: #eaf1e8;
+        --gop-vien: #d9e4d9;
+        --gop-giay: #fffdf7;
+        font: 15px/1.5 Arial, "Segoe UI", sans-serif;
+        color: var(--gop-chu);
+    }
+    .hl-gop-y *, .hl-gop-y *::before, .hl-gop-y *::after { box-sizing: border-box; }
+    .hl-gop-y button, .hl-gop-y input, .hl-gop-y textarea { font: inherit; }
+    .hl-gop-y .hl-goi {
+        position: fixed;
+        left: max(16px, env(safe-area-inset-left));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        z-index: 1100;
+        width: max-content;
+        max-width: calc(100vw - 32px);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 15px;
+        border: 1px solid #1e513a;
+        border-radius: 999px;
+        background: var(--gop-xanh);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 5px 20px #183a2d30;
+    }
+    .hl-gop-y .hl-goi svg { width: 20px; height: 20px; }
+    .hl-gop-y .hl-hop {
+        position: fixed;
+        inset: auto auto max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+        margin: 0;
+        padding: 0;
+        width: min(530px, calc(100vw - 28px));
+        max-width: none;
+        max-height: min(760px, calc(100dvh - 28px));
+        background: var(--gop-giay);
+        color: var(--gop-chu);
+        border-radius: 20px;
+        border: 1px solid var(--gop-vien);
+        box-shadow: 0 20px 80px #10271c44;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    .hl-gop-y .hl-hop::backdrop { background: #152d2360; }
+    .hl-gop-y .hl-dau { padding: 18px 24px; background: var(--gop-nhat); border-bottom: 1px solid var(--gop-vien); }
+    .hl-gop-y .hl-dau h2 { margin: 0 40px 3px 0; font-size: clamp(20px, 5vw, 25px); font-weight: 800; line-height: 1.25; }
+    .hl-gop-y .hl-dau p { margin: 0; font-size: 13px; color: var(--gop-phu); }
+    .hl-gop-y .hl-dong { position: absolute; top: 14px; right: 16px; background: transparent; color: var(--gop-xanh); border: 1px solid var(--gop-vien); border-radius: 9px; width: 34px; height: 34px; cursor: pointer; font-size: 22px; }
+    .hl-gop-y .hl-bieu-mau { margin: 0; padding: 17px 24px; display: grid; gap: 15px; }
+    .hl-gop-y fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .hl-gop-y legend, .hl-gop-y .hl-nhan { display: block; margin: 0 0 6px; padding: 0; font-weight: 700; color: var(--gop-chu); }
+    .hl-gop-y .hl-chu-de { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hl-gop-y .hl-chon { position: relative; cursor: pointer; }
+    .hl-gop-y .hl-chon input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+    .hl-gop-y .hl-chon span { display: block; padding: 5px 10px; border: 1px solid var(--gop-vien); border-radius: 10px; color: var(--gop-chu); background: #fff; }
+    .hl-gop-y .hl-chon input:checked + span { border-color: var(--gop-xanh); background: var(--gop-nhat); box-shadow: inset 0 0 0 1px var(--gop-xanh); }
+    .hl-gop-y :focus-visible, .hl-gop-y .hl-chon input:focus-visible + span { outline: 2px solid var(--gop-xanh); outline-offset: 2px; }
+    .hl-gop-y .hl-danh-gia { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .hl-gop-y .hl-danh-gia span { padding: 6px 2px; text-align: center; font-size: 11px; height: 100%; }
+    .hl-gop-y .hl-danh-gia b { display: block; font-size: 17px; font-weight: 600; }
+    .hl-gop-y .hl-lien-he { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+    .hl-gop-y .hl-nhap { display: block; width: 100%; min-width: 0; border: 1px solid var(--gop-vien); border-radius: 9px; padding: 9px 10px; background: #fff; color: var(--gop-chu); }
+    .hl-gop-y textarea.hl-nhap { min-height: 88px; resize: vertical; }
+    .hl-gop-y .hl-dem { display: block; text-align: right; margin-top: 4px; color: var(--gop-phu); font-size: 12px; }
+    .hl-gop-y .hl-trang-thai { margin: 0; color: var(--gop-xanh); font-size: 13px; }
+    .hl-gop-y .hl-trang-thai:empty { display: none; }
+    .hl-gop-y .hl-gui { width: auto; justify-self: end; background: var(--gop-xanh); color: white; border: none; border-radius: 10px; min-height: 42px; padding: 8px 17px; font-weight: 700; cursor: pointer; }
+    .hl-gop-y .hl-gui:disabled { opacity: .62; cursor: progress; }
+    @media (max-width: 440px) {
+        .hl-gop-y .hl-dau, .hl-gop-y .hl-bieu-mau { padding-inline: 15px; }
+        .hl-gop-y .hl-lien-he { grid-template-columns: 1fr; }
+        .hl-gop-y .hl-gui { width: 100%; }
+    }
+</style>
+<button type="button" class="hl-goi" aria-haspopup="dialog" aria-controls="hl-hop-gop-y">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke-linejoin="round"/>
+        <path d="M7 9h10m-10 4h6" stroke-linecap="round"/>
+    </svg>
+    Góp ý
+</button>
+<dialog class="hl-hop" id="hl-hop-gop-y" aria-labelledby="hl-tieu-de-gop-y">
+    <header class="hl-dau">
+        <h2 id="hl-tieu-de-gop-y">Góp ý cho HAULONGHAIR</h2>
+        <p>Chia sẻ điều bạn muốn cải thiện khi dùng website.</p>
+        <button class="hl-dong" type="button" aria-label="Đóng góp ý">×</button>
+    </header>
+    <form class="hl-bieu-mau" action="{% url 'thu_toc:gui_gop_y' %}" method="post">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Chủ đề</legend>
+            <div class="hl-chu-de">
+                <label class="hl-chon"><input type="radio" name="chu_de" value="loi" required><span>Báo lỗi</span></label>
+                <label class="hl-chon"><input type="radio" name="chu_de" value="giao_dien"><span>Giao diện</span></label>
+                <label class="hl-chon"><input type="radio" name="chu_de" value="thu_toc"><span>Thử tóc</span></label>
+                <label class="hl-chon"><input type="radio" name="chu_de" value="chup_anh"><span>Chụp ảnh</span></label>
+                <label class="hl-chon"><input type="radio" name="chu_de" value="tai_khoan"><span>Tài khoản</span></label>
+                <label class="hl-chon"><input type="radio" name="chu_de" value="khac"><span>Khác</span></label>
+            </div>
+        </fieldset>
+        <div>
+            <label class="hl-nhan" for="hl-noi-dung-gop-y">Nội dung</label>
+            <textarea class="hl-nhap" id="hl-noi-dung-gop-y" name="noi_dung" maxlength="2000" rows="3" required aria-describedby="hl-dem-gop-y"></textarea>
+            <small class="hl-dem" id="hl-dem-gop-y">0 / 2000</small>
+        </div>
+        <fieldset>
+            <legend>Mức hài lòng <small>(không bắt buộc)</small></legend>
+            <div class="hl-danh-gia">
+                <label class="hl-chon"><input type="radio" name="hai_long" value="1"><span><b aria-hidden="true">☹</b>Rất tệ</span></label>
+                <label class="hl-chon"><input type="radio" name="hai_long" value="2"><span><b aria-hidden="true">−</b>Tệ</span></label>
+                <label class="hl-chon"><input type="radio" name="hai_long" value="3"><span><b aria-hidden="true">=</b>Bình thường</span></label>
+                <label class="hl-chon"><input type="radio" name="hai_long" value="4"><span><b aria-hidden="true">☺</b>Tốt</span></label>
+                <label class="hl-chon"><input type="radio" name="hai_long" value="5"><span><b aria-hidden="true">★</b>Rất tốt</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Thông tin liên hệ <small>(không bắt buộc)</small></legend>
+            <div class="hl-lien-he">
+                <div>
+                    <label class="hl-nhan" for="hl-email-gop-y">Email</label>
+                    <input class="hl-nhap" id="hl-email-gop-y" name="email" type="email" autocomplete="email" maxlength="254">
+                </div>
+                <div>
+                    <label class="hl-nhan" for="hl-sdt-gop-y">Số điện thoại</label>
+                    <input class="hl-nhap" id="hl-sdt-gop-y" name="dien_thoai" type="tel" autocomplete="tel" maxlength="25">
+                </div>
+            </div>
+        </fieldset>
+        <p class="hl-trang-thai" role="status"></p>
+        <button class="hl-gui" type="submit">Gửi góp ý</button>
+    </form>
+</dialog>
+<script>
+(() => {
+    const khung = document.currentScript.closest("[data-hl-gop-y]");
+    const goi = khung.querySelector(".hl-goi");
+    const hop = khung.querySelector("dialog");
+    const form = hop.querySelector("form");
+    const trangThai = khung.querySelector(".hl-trang-thai");
+    const gui = khung.querySelector(".hl-gui");
+    const noiDung = form.elements.noi_dung;
+    const dem = khung.querySelector("#hl-dem-gop-y");
+    let maGui = null;
+
+    goi.addEventListener("click", () => {
+        if (!hop.open) hop.showModal();
+    });
+    hop.querySelector(".hl-dong").addEventListener("click", () => hop.close());
+    hop.addEventListener("close", () => goi.focus({preventScroll: true}));
+    noiDung.addEventListener("input", () => { dem.textContent = noiDung.value.length + " / 2000"; });
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (gui.disabled) return;
+        if (!maGui) maGui = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+            byte => byte.toString(16).padStart(2, "0")).join("");
+        const body = new FormData(form);
+        body.set("ma_gui", maGui);
+        body.set("trang", location.pathname.slice(0, 240));
+        gui.disabled = true;
+        trangThai.textContent = "Đang gửi…";
+        try {
+            const phanHoi = await fetch(form.action, {method: "POST", body});
+            const duLieu = await phanHoi.json();
+            if (phanHoi.ok && duLieu.thanh_cong) {
+                form.reset();
+                dem.textContent = "0 / 2000";
+                maGui = null;
+                trangThai.textContent = "Đã gửi góp ý. Cảm ơn bạn!";
+            } else {
+                trangThai.textContent = Object.values(duLieu.loi || {}).flat()[0] ||
+                    "Chưa gửi được góp ý. Hãy thử lại.";
+            }
+        } catch {
+            trangThai.textContent = "Chưa nhận được xác nhận. Bạn có thể bấm gửi lại.";
+        } finally {
+            gui.disabled = false;
+        }
+    });
+})();
+</script>
+</div>
+{% endif %}

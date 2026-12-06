@@ -21,6 +21,12 @@
         </a>
     {% endif %}
 
+    {% if perms.kieu_toc.add_kieutoc %}
+        <a class="nut" href="{% url 'admin:tu_dong_nhap_nguoi_noi_tieng' %}">
+            Tự động nhập
+        </a>
+    {% endif %}
+
     {% if duoc_them %}
         <a class="nut"
            href="{% url 'admin:them_toc_nguoi_noi_tieng' %}">

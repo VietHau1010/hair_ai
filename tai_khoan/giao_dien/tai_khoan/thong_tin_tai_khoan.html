@@ -53,61 +53,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px 28px;
-            min-height: 84px;
-            padding: 18px max(24px, calc((100% - 1160px) / 2));
-            border-bottom: 1px solid var(--vien);
-            background: var(--be-mat);
-        }
-
-        .thuong-hieu {
-            display: inline-block;
-            max-width: 100%;
-            padding: 4px 0;
-            border-radius: 6px;
-            color: var(--chu-dao);
-            font-size: 24px;
-            font-weight: 800;
-            line-height: 1.4;
-            transition: color 160ms ease;
-        }
-
-        .thuong-hieu:hover {
-            color: var(--chu-dao-hover);
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            font-size: 14px;
-        }
-
-        nav a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 42px;
-            padding: 9px 14px;
-            border-radius: 8px;
-            color: #526258;
-            font-weight: 500;
-            transition:
-                color 160ms ease,
-                background-color 160ms ease;
-        }
-
-        nav a:hover {
-            background: #f0f5f1;
-            color: var(--chu-dao);
-        }
-
         main {
             width: 100%;
             max-width: 720px;
@@ -289,7 +234,7 @@
             padding-top: 6px;
         }
 
-        button {
+        main button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -314,17 +259,17 @@
                 transform 160ms ease;
         }
 
-        button:hover {
+        main button:hover {
             background: var(--chu-dao-hover);
             box-shadow: 0 5px 12px rgba(36, 88, 61, 0.15);
         }
 
-        button:active {
+        main button:active {
             transform: translateY(1px);
             box-shadow: 0 1px 3px rgba(36, 88, 61, 0.1);
         }
 
-        button:disabled {
+        main button:disabled {
             opacity: 0.6;
             cursor: not-allowed;
             transform: none;
@@ -391,7 +336,7 @@
         }
 
         a:focus-visible,
-        button:focus-visible,
+        main button:focus-visible,
         input[type="checkbox"]:focus-visible,
         input[type="radio"]:focus-visible {
             outline: 3px solid rgba(36, 88, 61, 0.65);
@@ -399,26 +344,6 @@
         }
 
         @media (max-width: 640px) {
-            header {
-                gap: 10px;
-                min-height: auto;
-                padding: 18px 20px 14px;
-            }
-
-            .thuong-hieu {
-                font-size: 22px;
-            }
-
-            nav {
-                width: 100%;
-                gap: 4px;
-            }
-
-            nav a {
-                min-height: 40px;
-                padding: 8px 12px;
-            }
-
             main {
                 margin: 28px auto;
                 padding: 0 16px;
@@ -462,11 +387,6 @@
         }
 
         @media (max-width: 380px) {
-            header {
-                padding-right: 16px;
-                padding-left: 16px;
-            }
-
             main {
                 padding: 0 12px;
             }
@@ -507,21 +427,472 @@
             line-height: 1.35 !important;
         }
     </style>
+    <style>
+        .dc-dau-trang {
+            --giay: #fffef9;
+            --chu: #202b24;
+            --phu: #626b62;
+            --xanh: #244d39;
+            --xanh-dam: #173626;
+            --nhat: #e9eee2;
+            --vien: #dde2d6;
+            --do: #9a3c32;
+            font: 17px/1.65 Arial, "Segoe UI", "Noto Sans", sans-serif;
+            color: var(--chu);
+            position: relative;
+            z-index: 30;
+            background: var(--giay);
+            border-bottom: 1px solid var(--vien);
+        }
+
+        .dc-dau-trang [hidden] { display: none !important; }
+        .dc-dau-trang a { color: inherit; text-decoration: none; }
+        .dc-dau-trang a, .dc-dau-trang button, .dc-dau-trang p { font-family: inherit !important; }
+        .dc-dau-trang button { font: inherit; cursor: pointer; }
+        .dc-dau-trang a:focus-visible, .dc-dau-trang button:focus-visible {
+            outline: 3px solid #b88927;
+            outline-offset: 4px;
+        }
+
+        .dc-dau-trang .dc-khung {
+            width: min(1280px, calc(100% - 64px));
+            margin-inline: auto;
+        }
+
+        .dc-dau-trang .dc-thanh {
+            min-height: 94px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .dc-dau-trang .dc-thuong-hieu {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .dc-dau-trang .dc-bieu-tuong {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--xanh);
+            color: white;
+            font: italic 28px Georgia, serif;
+        }
+
+        .dc-dau-trang .dc-ten-thuong-hieu {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: .8px;
+        }
+
+        .dc-dau-trang .dc-nhan-vai-tro {
+            display: block;
+            color: var(--phu);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            line-height: 1.6;
+            text-transform: uppercase;
+        }
+
+        .dc-dau-trang .dc-dieu-huong {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dc-dau-trang .dc-lien-ket {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 13px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .dc-dau-trang .dc-lien-ket:hover,
+        .dc-dau-trang .dc-lien-ket[aria-current=page] {
+            background: var(--nhat);
+            color: var(--xanh);
+        }
+
+        .dc-dau-trang .dc-nut {
+            min-height: 54px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 14px 23px;
+            border: 1px solid var(--xanh);
+            border-radius: 11px;
+            color: white;
+            background: var(--xanh);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.45;
+            transition: background .18s, transform .18s;
+        }
+
+        .dc-dau-trang .dc-nut:hover {
+            background: var(--xanh-dam);
+            transform: translateY(-2px);
+        }
+
+        .dc-dau-trang .nut-phu {
+            background: transparent;
+            color: var(--xanh);
+            border-color: #c5cebd;
+        }
+
+        .dc-dau-trang .nut-phu:hover { background: var(--nhat); }
+
+        .dc-dau-trang .dc-nut-nho {
+            min-height: 46px;
+            padding: 10px 18px;
+            font-size: 15px;
+        }
+
+        .dc-dau-trang .dc-nut-menu {
+            display: none;
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--vien);
+            border-radius: 10px;
+            background: white;
+            color: var(--xanh);
+        }
+
+        .dc-dau-trang .dc-nut-menu svg {
+            width: 23px;
+            height: 23px;
+            vertical-align: middle;
+        }
+
+        .dc-dau-trang .dc-tai-khoan {
+            position: relative;
+            margin-left: 8px;
+        }
+
+        .dc-dau-trang .dc-tai-khoan summary {
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 11px;
+            background: white;
+            border: 1px solid var(--vien);
+            border-radius: 10px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .dc-dau-trang .dc-tai-khoan summary:focus-visible {
+            outline: 3px solid #b88927;
+            outline-offset: 4px;
+        }
+
+        .dc-dau-trang .dc-tai-khoan summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .dc-dau-trang .dc-avatar {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            color: var(--xanh);
+            background: var(--nhat);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .dc-dau-trang .dc-ten-nguoi-dung {
+            max-width: 115px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .dc-dau-trang .dc-menu-tai-khoan {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            z-index: 40;
+            width: 270px;
+            padding: 9px;
+            border: 1px solid var(--vien);
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 18px 50px #20302418;
+        }
+
+        .dc-dau-trang .dc-menu-nhan {
+            margin: 0 0 6px;
+            padding: 11px 12px 13px;
+            color: var(--phu);
+            font-size: 13px;
+            border-bottom: 1px solid var(--vien);
+        }
+
+        .dc-dau-trang .dc-menu-tai-khoan a,
+        .dc-dau-trang .dc-nut-dang-xuat {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            text-align: left;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            font-size: 15px;
+            color: var(--chu);
+        }
+
+        .dc-dau-trang .dc-menu-tai-khoan a:hover,
+        .dc-dau-trang .dc-nut-dang-xuat:hover {
+            background: #f0f4eb;
+        }
+
+        .dc-dau-trang .dc-menu-tai-khoan form {
+            margin: 6px 0 0;
+            padding-top: 6px;
+            border-top: 1px solid var(--vien);
+        }
+
+        .dc-dau-trang .dc-nut-dang-xuat { color: var(--do); }
+
+        @media (min-width: 1001px) {
+            .dc-dau-trang .dc-dieu-huong { display: flex !important; }
+        }
+
+        @media (max-width: 1100px) {
+            .dc-dau-trang .dc-khung { width: calc(100% - 44px); }
+
+            .dc-dau-trang .dc-lien-ket {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .dc-dau-trang .dc-thanh {
+                flex-wrap: wrap;
+                gap: 0;
+                min-height: 82px;
+                padding: 17px 0;
+            }
+
+            .dc-dau-trang .dc-nut-menu { display: block; }
+
+            .dc-dau-trang .dc-dieu-huong {
+                width: 100%;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding-top: 17px;
+                margin-top: 16px;
+                border-top: 1px solid var(--vien);
+            }
+
+            .dc-dau-trang .dc-tai-khoan { margin-left: auto; }
+        }
+
+        @media (max-width: 480px) {
+            .dc-dau-trang .dc-khung { width: calc(100% - 32px); }
+
+            .dc-dau-trang .dc-ten-thuong-hieu {
+                font-size: 16px;
+                letter-spacing: .4px;
+            }
+
+            .dc-dau-trang .dc-nhan-vai-tro { font-size: 10px; }
+
+            .dc-dau-trang .dc-bieu-tuong {
+                width: 38px;
+                height: 38px;
+            }
+
+            .dc-dau-trang .dc-dieu-huong { position: relative; }
+
+            .dc-dau-trang .dc-tai-khoan {
+                margin-left: 0;
+                position: static;
+            }
+
+            .dc-dau-trang .dc-menu-tai-khoan {
+                right: 0;
+                left: auto;
+                width: min(270px, 100%);
+            }
+
+            .dc-dau-trang .dc-dieu-huong .dc-lien-ket { font-size: 15px; }
+        }
+    </style>
 </head>
 
 <body>
-    <header>
-        <a class="thuong-hieu" href="{% url 'thu_toc:trang_chu' %}">
-            HAULONGHAIR
+<header class="dc-dau-trang">
+    <div class="dc-khung dc-thanh">
+        <a class="dc-thuong-hieu"
+           href="{% url 'thu_toc:trang_chu' %}"
+           aria-label="HAULONGHAIR — Trang chủ">
+
+            <span class="dc-bieu-tuong" aria-hidden="true">h</span>
+
+            <span>
+                <span class="dc-ten-thuong-hieu">HAULONGHAIR</span>
+
+                {% if user.is_authenticated and user.is_staff or user.is_authenticated and user.is_superuser %}
+                    <span class="dc-nhan-vai-tro">
+                        Không gian quản trị
+                    </span>
+                {% else %}
+                    <span class="dc-nhan-vai-tro">
+                        Tìm phong cách của bạn
+                    </span>
+                {% endif %}
+            </span>
         </a>
 
-        <nav aria-label="Điều hướng">
-            <a href="{% url 'thu_toc:trang_chu' %}">Trang chủ</a>
-            <a href="{% url 'kieu_toc:danh_sach' %}">
+        <button class="dc-nut-menu"
+                id="nut_menu"
+                type="button"
+                aria-controls="dieu_huong"
+                aria-expanded="true"
+                aria-label="Đóng hoặc mở menu">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+
+        <nav class="dc-dieu-huong"
+             id="dieu_huong"
+             aria-label="Điều hướng chính">
+            <a class="dc-lien-ket"
+               href="{% url 'thu_toc:trang_chu' %}">
+                Trang chủ
+            </a>
+
+            <a class="dc-lien-ket"
+               href="{% url 'kieu_toc:danh_sach' %}">
                 Khám phá kiểu tóc
             </a>
+
+            <a class="dc-lien-ket"
+               href="{% url 'thu_toc:trang_chu' %}#thu-toc-nguoi-noi-tieng">
+                Thử tóc người nổi tiếng
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="dc-lien-ket" href="{% url 'thu_toc:trang_chu' %}#anh_cua_toi">
+                    Ảnh của tôi
+                </a>
+            {% endif %}
+
+            <a class="dc-lien-ket"
+               href="{% url 'thu_toc:phong_thu_toc' %}">
+                Phòng thử tóc
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="dc-lien-ket"
+                   href="{% url 'kieu_toc:yeu_thich' %}">
+                    Tóc yêu thích
+                </a>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+
+                <details class="dc-tai-khoan">
+                    <summary>
+                        <span class="dc-avatar" aria-hidden="true">
+                            {{ user.username|slice:':1' }}
+                        </span>
+
+                        <span class="dc-ten-nguoi-dung">
+                            {{ user.username }}
+                        </span>
+
+                        <span aria-hidden="true">⌄</span>
+                    </summary>
+
+                    <div class="dc-menu-tai-khoan">
+                        <p class="dc-menu-nhan">
+                            {% if user.is_staff or user.is_superuser %}
+                                Tài khoản quản trị
+                            {% else %}
+                                Không gian của bạn
+                            {% endif %}
+                        </p>
+
+                        <a href="{% url 'tai_khoan:thong_tin' %}" aria-current="page">
+                            Thông tin tài khoản
+                        </a>
+
+                        {% if user.is_staff or user.is_superuser %}
+
+                            <a href="{% url 'admin:index' %}">
+                                Mở Django Admin
+                            </a>
+
+                            <a href="{% url 'kieu_toc:danh_sach' %}">
+                                Xem danh mục dành cho khách
+                            </a>
+
+                        {% else %}
+
+                            <a href="{% url 'kieu_toc:yeu_thich' %}">
+                                Kiểu tóc đã lưu
+                            </a>
+
+                            <a href="{% url 'thu_toc:phong_thu_toc' %}">
+                                Bắt đầu thử tóc
+                            </a>
+
+                        {% endif %}
+
+                        <form method="post"
+                              action="{% url 'tai_khoan:dang_xuat' %}">
+                            {% csrf_token %}
+
+                            <button class="dc-nut-dang-xuat"
+                                    type="submit">
+                                Đăng xuất
+                            </button>
+                        </form>
+                    </div>
+                </details>
+
+            {% else %}
+
+                <a class="dc-lien-ket"
+                   href="{% url 'tai_khoan:dang_nhap' %}">
+                    Đăng nhập
+                </a>
+
+                <a class="dc-nut dc-nut-nho"
+                   href="{% url 'tai_khoan:dang_ky' %}">
+                    Tạo tài khoản
+                </a>
+
+            {% endif %}
         </nav>
-    </header>
+    </div>
+</header>
 
     <main>
         {% for thong_bao in messages %}
@@ -605,5 +976,83 @@
             </form>
         </section>
     </main>
+<script>
+    (() => {
+        const nutMenu = document.getElementById("nut_menu");
+        const dieuHuong = document.getElementById("dieu_huong");
+        const kichThuocNho = window.matchMedia("(max-width: 1000px)");
+        const dauTrang = nutMenu.closest(".dc-dau-trang");
+        const taiKhoan = dauTrang.querySelector(".dc-tai-khoan");
+
+        function datMenu(mo) {
+            dieuHuong.hidden = !mo;
+
+            nutMenu.setAttribute(
+                "aria-expanded",
+                String(mo)
+            );
+
+            nutMenu.setAttribute(
+                "aria-label",
+                mo ? "Đóng menu" : "Mở menu"
+            );
+
+            if (!mo && taiKhoan) {
+                taiKhoan.open = false;
+            }
+        }
+
+        function dongBoMenu() {
+            datMenu(!kichThuocNho.matches);
+        }
+
+        nutMenu.addEventListener("click", () => {
+            datMenu(dieuHuong.hidden);
+        });
+
+        if (kichThuocNho.addEventListener) {
+            kichThuocNho.addEventListener(
+                "change",
+                dongBoMenu
+            );
+        } else {
+            kichThuocNho.addListener(dongBoMenu);
+        }
+
+        dongBoMenu();
+
+        document.addEventListener("click", e => {
+            if (taiKhoan && !taiKhoan.contains(e.target)) {
+                taiKhoan.open = false;
+            }
+
+            if (
+                kichThuocNho.matches &&
+                !dieuHuong.hidden &&
+                !dauTrang.contains(e.target)
+            ) {
+                datMenu(false);
+            }
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Escape") return;
+
+            if (taiKhoan && taiKhoan.open) {
+                taiKhoan.open = false;
+                taiKhoan.querySelector("summary").focus();
+
+            } else if (
+                kichThuocNho.matches &&
+                !dieuHuong.hidden
+            ) {
+                datMenu(false);
+                nutMenu.focus();
+            }
+        });
+    })();
+</script>
+{% include "thu_toc/gop_y.html" %}
+{% include "thu_toc/huong_dan_xoay_may.html" %}
 </body>
 </html>

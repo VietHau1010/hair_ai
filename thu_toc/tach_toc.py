@@ -838,6 +838,70 @@ def _bo_mai_mong(alpha, du_lieu, diem, rong_mat):
     return np.clip(ket_qua, 0, 1)
 
 
+def dau_van_chan_dung(noi_dung):
+    """Thu nhỏ ảnh đã kiểm tra để so sánh cả bản đổi kích thước hoặc nén lại."""
+    rgb = doc_anh(noi_dung)
+    cao, rong = rgb.shape[:2]
+    nho = cv2.resize(rgb, (32, 32), interpolation=cv2.INTER_AREA)
+    return rong / cao, nho.astype(np.float32)
+
+
+def trung_chan_dung(anh_moi, cac_anh_cu):
+    ti_le, mau = anh_moi
+    return any(
+        abs(math.log(ti_le / ti_le_cu)) <= 0.025
+        and np.mean(np.abs(mau - mau_cu)) <= 6
+        for ti_le_cu, mau_cu in cac_anh_cu
+    )
+
+
+def dau_van_toc(tep):
+    """Chữ ký ảnh nhỏ để nhận ra các PNG có hình và màu gần trùng."""
+    with Image.open(tep) as anh:
+        ti_le = anh.width / anh.height
+        anh = anh.convert("RGBA").resize((32, 32), Image.Resampling.BOX)
+        rgba = np.asarray(anh, dtype=np.float32) / 255
+    return ti_le, rgba[:, :, :3], rgba[:, :, 3]
+
+
+def gan_trung_toc(anh_moi, cac_anh_cu):
+    ti_le, mau, alpha = anh_moi
+    for ti_le_cu, mau_cu, alpha_cu in cac_anh_cu:
+        if abs(math.log(ti_le / ti_le_cu)) > 0.1:
+            continue
+        chung = np.minimum(alpha, alpha_cu)
+        hop = np.maximum(alpha, alpha_cu)
+        if hop.sum() == 0 or chung.sum() / hop.sum() < 0.94:
+            continue
+        sai_mau = np.sum(np.abs(mau - mau_cu) * chung[:, :, None])
+        if sai_mau / max(1, 3 * chung.sum()) <= 0.045:
+            return True
+    return False
+
+
+def _tinh_chinh_vien_anh_nhap(rgb, alpha, rong_mat):
+    """Giảm màu nền bám viền, giữ alpha và sợi tóc do mô hình tạo."""
+    so_diem = np.count_nonzero(alpha >= 0.85)
+    if so_diem < max(60, round(rong_mat ** 2 * 0.04)):
+        raise LoiTachToc("Vùng tóc đặc quá nhỏ để tự động nhập.")
+    if not np.any(alpha == 0):
+        raise LoiTachToc("Ảnh tóc tự động cần vùng nền trong suốt.")
+
+    trong_so = (alpha >= 0.85).astype(np.float32)
+    sigma = float(np.clip(rong_mat * 0.018, 1.0, 4.0))
+    tong_trong_so = cv2.GaussianBlur(trong_so, (0, 0), sigma)
+    mau = rgb.astype(np.float32)
+    tong_mau = cv2.GaussianBlur(mau * trong_so[:, :, None], (0, 0), sigma)
+    mau_toc = tong_mau / np.maximum(tong_trong_so[:, :, None], 0.001)
+
+    # Chỉ chỉnh điểm bán trong suốt gần vùng tóc rõ.
+    # Sợi mảnh ở xa vùng đặc giữ màu gốc thay vì bị xoá.
+    tron = (1.0 - alpha) * np.clip(alpha * 8, 0, 1)
+    tron *= ((alpha > 0.008) & (alpha < 0.85) & (tong_trong_so > 0.035))
+    ket_qua = mau + (mau_toc - mau) * (0.65 * tron[:, :, None])
+    return np.rint(np.clip(ket_qua, 0, 255)).astype(np.uint8)
+
+
 def _xuat_png(rgb, alpha, diem, rong_mat):
     yy, xx = np.where(alpha > 0.008)
 
@@ -1101,7 +1165,7 @@ class BoTachToc:
             ),
         }
 
-    def tach(self, noi_dung):
+    def tach(self, noi_dung, *, toi_uu_anh_nhap=False):
         if self.bo_mat is None or self.bo_toc is None:
             raise LoiTachToc(
                 "Bộ tách tóc đã đóng."
@@ -1182,6 +1246,9 @@ class BoTachToc:
                 diem,
                 rong_mat,
             )
+
+            if toi_uu_anh_nhap:
+                rgb_toc = _tinh_chinh_vien_anh_nhap(rgb_toc, alpha, rong_mat)
 
             return _xuat_png(
                 rgb_toc,

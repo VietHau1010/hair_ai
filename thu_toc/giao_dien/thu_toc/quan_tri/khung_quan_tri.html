@@ -1266,6 +1266,13 @@
     </a>
 {% endif %}
 
+        {% if perms.thu_toc.view_gopy %}
+            <a href="{% url 'admin:hop_thu_gop_y' %}"
+               {% if muc_hien_tai == 'gop-y' %}class="dang-chon" aria-current="page"{% endif %}>
+                Góp ý
+            </a>
+        {% endif %}
+
         <hr>
 
         <a href="{% url 'thu_toc:trang_chu' %}">
@@ -1318,5 +1325,6 @@
         </footer>
     </main>
 </div>
+{% include "thu_toc/huong_dan_xoay_may.html" %}
 </body>
 </html>

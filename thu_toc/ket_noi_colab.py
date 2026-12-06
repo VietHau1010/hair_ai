@@ -527,15 +527,13 @@ class BoAILocal:
         ten = self.nhan[index]
         confidence = float(probabilities[index])
 
-        threshold = float(
-            self.nguong[ten]["threshold"]
-        )
+        threshold = 0.50
 
         return phan_hoi(
             predicted=ten,
             confidence=confidence,
             threshold=threshold,
-            accepted=confidence >= threshold,
+            accepted=confidence > threshold,
             probabilities={
                 ten_nhan: float(probabilities[i])
                 for i, ten_nhan in enumerate(self.nhan)
@@ -646,7 +644,7 @@ def kiem_tra_colab():
 def phan_tich_anh_colab(noi_dung_anh):
     """Giữ tên hàm cũ, dự đoán hoàn toàn trên máy."""
 
-    if not khoa_suy_luan.acquire(blocking=False):
+    if not khoa_suy_luan.acquire(timeout=10):
         raise LoiKetNoiColab(
             "AI đang xử lý ảnh khác. "
             "Vui lòng thử lại sau."

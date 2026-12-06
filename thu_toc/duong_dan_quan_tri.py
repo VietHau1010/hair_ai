@@ -1,19 +1,28 @@
 from django.urls import path
 
-from . import can_chinh_toc
+from . import can_chinh_toc, gop_y
 from . import quan_tri
 from . import quan_tri_nguoi_noi_tieng as nguoi
 from . import quan_tri_thu_cong as thu_cong
+from . import tu_dong_nhap_nguoi_noi_tieng as tu_nhap
 
 
 app_name = "admin"
 
 
 urlpatterns = [
+    path("gop-y/", gop_y.hop_thu, name="hop_thu_gop_y"),
+
     path(
         "can-toc/<int:ma_toc>/",
         can_chinh_toc.can_toc,
         name="can_chinh_toc",
+    ),
+
+    path(
+        "nguoi-noi-tieng/tu-dong-nhap/",
+        tu_nhap.tu_dong_nhap,
+        name="tu_dong_nhap_nguoi_noi_tieng",
     ),
 
     path(
